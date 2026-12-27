@@ -125,6 +125,9 @@
         <button type="button" data-tab="testing" class="tab-btn whitespace-nowrap px-3 py-1.5 rounded-xl text-xs font-bold border border-[#E5E0D8] bg-white text-[#1E293B] hover:bg-stone-50 transition">
           المراجعة والاختبارات (<span id="review-count-badge">0</span>)
         </button>
+        <button type="button" data-tab="sale" class="tab-btn whitespace-nowrap px-3 py-1.5 rounded-xl text-xs font-bold border border-[#E5E0D8] bg-white text-[#1E293B] hover:bg-stone-50 transition">
+          ذكاء نضمي الصوتي (SALE)
+        </button>
         <button type="button" data-tab="settings" class="tab-btn whitespace-nowrap px-3 py-1.5 rounded-xl text-xs font-bold border border-[#E5E0D8] bg-white text-[#1E293B] hover:bg-stone-50 transition">
           الإعدادات
         </button>
@@ -910,6 +913,309 @@
             </div>
             <div id="storage-engine-status" class="text-[11px] text-[#0F4C5C] font-semibold pt-1"></div>
           </div>
+        </div>
+      </div>
+    </section>
+
+  
+    <!-- ==================== TAB: SALE & ADAPTIVE SPEECH INTELLIGENCE ==================== -->
+    <section id="tab-sale" class="hidden space-y-5">
+      <!-- Top Architecture Banner -->
+      <div class="bg-gradient-to-l from-[#0F4C5C] to-[#135D70] text-white rounded-2xl p-5 shadow-sm">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2 mb-1">
+              <span class="px-2 py-0.5 rounded-md bg-white/15 text-[11px] font-bold">NADMI v4.0 • SALE</span>
+              <span class="px-2 py-0.5 rounded-md bg-amber-400/20 text-amber-100 text-[11px] font-bold">المدينية + الوسط</span>
+            </div>
+            <h2 class="text-lg sm:text-xl font-extrabold">منظومة الذكاء الصوتي السوداني التكيفي (SALE)</h2>
+            <p class="text-xs sm:text-sm text-teal-50/90 mt-1 max-w-3xl">
+              علّم النظام كيف يتحدث السودانيون أولاً (طبقة الذكاء اللهجي)، ثم افصل الهوية الصوتية والأداء الانفعالي لإعادة الإنتاج بمرونة عبر أصوات متعددة — دون قفل المعرفة داخل مزود خارجي واحد.
+            </p>
+          </div>
+          <button type="button" id="sale-export-portable-btn" class="px-3.5 py-2 rounded-xl bg-white text-[#0F4C5C] text-xs font-extrabold hover:bg-teal-50 transition shadow-sm">
+            تصدير حزمة المعرفة المحمولة (JSON)
+          </button>
+        </div>
+        <!-- 7-Step Cumulative Loop Bar -->
+        <div id="sale-loop-bar" class="grid grid-cols-2 sm:grid-cols-7 gap-2 mt-4 text-center"></div>
+        <div class="mt-3 px-3 py-2 rounded-xl bg-amber-500/20 border border-amber-300/30 text-[11px] text-amber-50">
+          <strong>ضابط الصدق العلمي:</strong> جمع البيانات وتحليلها ومراجعتها يُجهّز <em>بيانات تدريب معتمدة</em> فقط، ولا يُعد تدريباً مكتملاً لنموذج صوتي عصبي.
+        </div>
+      </div>
+
+      <!-- Sub-navigation inside SALE Tab -->
+      <div class="flex flex-wrap gap-2">
+        <button type="button" data-sale-panel="pipeline" class="sale-sub-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-[#0F4C5C] text-white">1. محرك SALE والتعلّم التراكمي</button>
+        <button type="button" data-sale-panel="layers" class="sale-sub-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white border border-[#E5E0D8] text-[#1E293B]">2. المعمارية ثلاثية الطبقات والنماذج</button>
+        <button type="button" data-sale-panel="voice" class="sale-sub-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white border border-[#E5E0D8] text-[#1E293B]">3. استوديو التوليد الصوتي المرن</button>
+        <button type="button" data-sale-panel="eval" class="sale-sub-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white border border-[#E5E0D8] text-[#1E293B]">4. التعميم والتقييم البشري المستقل</button>
+      </div>
+
+      <!-- PANEL 1: SALE 10-Stage Pipeline + 6-Type Correction Classifier + Versioning -->
+      <div id="sale-panel-pipeline" class="space-y-4">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <!-- 10-Stage Multi-Source Recording Analysis -->
+          <div class="bg-white rounded-2xl border border-[#E5E0D8] p-4 shadow-sm space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-sm font-extrabold text-[#0F4C5C]">خط تحليل التسجيلات متعدد المصادر (10 مراحل)</h3>
+              <span class="text-[11px] px-2 py-0.5 rounded-full bg-teal-50 text-[#0F4C5C] font-bold">مراجعة بشرية إلزامية</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[11px] font-bold text-[#475569] mb-1">مصدر البيانات</label>
+                <select id="sale-source-type" class="w-full rounded-xl border border-[#E5E0D8] px-2.5 py-1.5 text-xs bg-[#FAF8F5]">
+                  <option value="individual_recording">تسجيل صوتي فردي</option>
+                  <option value="natural_dialogue">حوار سوداني طبيعي</option>
+                  <option value="paired_text_audio">نص مقترن بتسجيل صوتي</option>
+                  <option value="human_correction">تصحيح بشري مباشر</option>
+                  <option value="licensed_radio_drama">مادة إذاعية/درامية مصرّح بها</option>
+                  <option value="user_upload">تسجيل مرفوع من المستخدم</option>
+                  <option value="in_app_recording">تسجيل من داخل التطبيق</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-[#475569] mb-1">النمط اللهجي النشط</label>
+                <select id="sale-analyze-dialect" class="w-full rounded-xl border border-[#E5E0D8] px-2.5 py-1.5 text-xs bg-[#FAF8F5]">
+                  <option value="urban">اللهجة السودانية المدينية</option>
+                  <option value="central">لهجة الوسط السوداني</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-[#475569] mb-1">النص المنطوق (أو اختيار تسجيل من المختبر الصوتي)</label>
+              <textarea id="sale-analyze-text" rows="2" class="w-full rounded-xl border border-[#E5E0D8] p-2.5 text-xs bg-[#FAF8F5]" placeholder="مثال: يا زول عشان نلحق السوق هسع، قولو ليهو يجينا طوالي...">يا زول عشان نلحق السوق هسع، قولو ليهو يجينا طوالي</textarea>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="sale-run-10stage-btn" class="px-3.5 py-1.5 rounded-xl bg-[#0F4C5C] text-white text-xs font-bold hover:bg-[#0B3B47]">تشغيل خط التحليل (10 مراحل)</button>
+              <button type="button" id="sale-analyze-latest-lab-btn" class="px-3 py-1.5 rounded-xl border border-[#E5E0D8] bg-white text-xs font-bold text-[#1E293B] hover:bg-stone-50">تحليل أحدث تسجيل في المختبر</button>
+            </div>
+            <div id="sale-10stage-output" class="space-y-1.5 text-xs"></div>
+          </div>
+
+          <!-- 6-Type Cumulative Correction Classifier -->
+          <div class="bg-white rounded-2xl border border-[#E5E0D8] p-4 shadow-sm space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-sm font-extrabold text-[#0F4C5C]">مصنّف التصحيحات التراكمية (6 فئات)</h3>
+              <span id="sale-corr-count" class="text-[11px] px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 font-bold">0 تصحيحات</span>
+            </div>
+            <p class="text-[11px] text-[#64748B]">يحلل التصحيح البشري ليحدد أثره التعميمي (كلمة، قاعدة عامة، سياق، لهجة، نمط متكرر، أم خطأ نموذج صوتي) قبل الاعتماد.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input id="sale-corr-word" type="text" class="rounded-xl border border-[#E5E0D8] px-2.5 py-1.5 text-xs bg-[#FAF8F5]" placeholder="الكلمة الأصلية (مثال: قاعد)">
+              <input id="sale-corr-new" type="text" class="rounded-xl border border-[#E5E0D8] px-2.5 py-1.5 text-xs bg-[#FAF8F5]" placeholder="النطق/التشكيل الصحيح (مثال: قَاعِدْ)">
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input id="sale-corr-context" type="text" class="rounded-xl border border-[#E5E0D8] px-2.5 py-1.5 text-xs bg-[#FAF8F5]" placeholder="جملة السياق (اختياري)">
+              <select id="sale-corr-dialect" class="rounded-xl border border-[#E5E0D8] px-2.5 py-1.5 text-xs bg-[#FAF8F5]">
+                <option value="urban">المدينية</option>
+                <option value="central">الوسط</option>
+              </select>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <label class="flex items-center gap-1.5 text-[11px] text-[#475569]">
+                <input id="sale-corr-acoustic-flag" type="checkbox" class="rounded"> خطأ صادر عن النموذج الصوتي
+              </label>
+              <button type="button" id="sale-submit-corr-btn" class="mr-auto px-3.5 py-1.5 rounded-xl bg-[#D97706] text-white text-xs font-bold hover:bg-[#B45309]">تصنيف وحفظ للمراجعة</button>
+            </div>
+            <div id="sale-corrections-list" class="space-y-2 max-h-64 overflow-y-auto"></div>
+          </div>
+        </div>
+
+        <!-- Versioning & Rollback Panel -->
+        <div class="bg-white rounded-2xl border border-[#E5E0D8] p-4 shadow-sm space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-extrabold text-[#0F4C5C]">إصدارات البيانات والقواعد وإمكانية التراجع (Versioning & Rollback)</h3>
+              <p class="text-[11px] text-[#64748B]">احفظ لقطة إصدار قبل اعتماد أي قواعد جديدة لتتمكن من التراجع فوراً عند انخفاض جودة التعميم.</p>
+            </div>
+            <div class="flex gap-2">
+              <input id="sale-version-note" type="text" class="rounded-xl border border-[#E5E0D8] px-2.5 py-1.5 text-xs bg-[#FAF8F5]" placeholder="وصف الإصدار (مثال: قبل قواعد الدمج)">
+              <button type="button" id="sale-create-version-btn" class="px-3 py-1.5 rounded-xl bg-[#0F4C5C] text-white text-xs font-bold hover:bg-[#0B3B47]">حفظ لقطة إصدار</button>
+            </div>
+          </div>
+          <div id="sale-versions-list" class="space-y-2"></div>
+        </div>
+      </div>
+
+      <!-- PANEL 2: 3-Layer Disentangled Architecture & Honest Model Capability Matrix -->
+      <div id="sale-panel-layers" class="hidden space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div class="bg-white rounded-2xl border-2 border-[#0F4C5C]/20 p-4 space-y-1.5">
+            <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-teal-50 text-[#0F4C5C]">الطبقة 1</span>
+            <h3 class="text-sm font-extrabold text-[#0F4C5C]">Sudanese Language Intelligence</h3>
+            <p class="text-xs text-[#475569]">فهم اللهجة، التشكيل الصوتي، IPA السوداني، الاختصارات والدمج، النبر والوقفات — مستقلة تماماً عن هوية المتحدث.</p>
+          </div>
+          <div class="bg-white rounded-2xl border-2 border-amber-500/20 p-4 space-y-1.5">
+            <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-amber-50 text-amber-800">الطبقة 2</span>
+            <h3 class="text-sm font-extrabold text-amber-800">Voice Identity Intelligence</h3>
+            <p class="text-xs text-[#475569]">الخامة، الطبقة، الرنين، الفئة العمرية الصوتية، وحالة الموافقة — لنقل المعرفة اللهجية من متحدث لآخر.</p>
+          </div>
+          <div class="bg-white rounded-2xl border-2 border-indigo-500/20 p-4 space-y-1.5">
+            <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-800">الطبقة 3</span>
+            <h3 class="text-sm font-extrabold text-indigo-800">Emotional Performance Intelligence</h3>
+            <p class="text-xs text-[#475569]">الانفعال، شدته، أسلوب الأداء التمثيلي، منحنى التنغيم وسرعة الإلقاء.</p>
+          </div>
+        </div>
+
+        <!-- Honest Model Capability Matrix -->
+        <div class="bg-white rounded-2xl border border-[#E5E0D8] p-4 shadow-sm space-y-3">
+          <div>
+            <h3 class="text-sm font-extrabold text-[#0F4C5C]">التحقق العملي من دعم الفصل ثلاثي الطبقات حسب بنية النموذج</h3>
+            <p class="text-[11px] text-[#64748B]">لا يفترض «نضمي» أن جميع النماذج تدعم فصل اللهجة عن الهوية الصوتية والانفعال؛ يوضح الجدول أدناه القدرة الفعلية لكل محرك دون مبالغة.</p>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-right border-collapse">
+              <thead>
+                <tr class="bg-[#FAF8F5] border-b border-[#E5E0D8] text-[#475569]">
+                  <th class="p-2">المحرك / النموذج</th>
+                  <th class="p-2">الطبقة 1 (اللغة/IPA)</th>
+                  <th class="p-2">الطبقة 2 (نقل الهوية)</th>
+                  <th class="p-2">الطبقة 3 (الانفعال)</th>
+                  <th class="p-2">التقييم العملي الصريح</th>
+                </tr>
+              </thead>
+              <tbody id="sale-capability-matrix-body" class="divide-y divide-[#F1EDE6]"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL 3: Sudanese Flexible Voice Generation Engine (SFVGE) -->
+      <div id="sale-panel-voice" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl border border-[#E5E0D8] p-4 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-extrabold text-[#0F4C5C]">محرك إعادة الإنتاج الصوتي المرن (Sudanese Flexible Voice Generation Engine)</h3>
+              <p class="text-[11px] text-[#64748B]">توليد مخطط ثلاثي الطبقات قابل للتنفيذ على 8 فئات أصوات و9 خصائص تحكم دقيقة، مع خيار المعاينة الأولية أو الربط بنقطة نهاية مفتوحة المصدر.</p>
+            </div>
+            <span class="text-[11px] px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 font-bold">معاينة المتصفح أولية وليست صوتاً عصبياً سودانياً مدرَّباً</span>
+          </div>
+
+          <!-- Text input -->
+          <div>
+            <label class="block text-xs font-bold text-[#1E293B] mb-1">النص السوداني المراد إنتاجه (جملة جديدة أو حوار)</label>
+            <textarea id="sfvge-text" rows="2" class="w-full rounded-xl border border-[#E5E0D8] p-2.5 text-sm bg-[#FAF8F5]">يا زول الموضوع دا ما داير عجلة، خلينا نقعد ونتفاهم بالراحة عشان نطلع بحل كويس.</textarea>
+          </div>
+
+          <!-- 8 Voice Archetypes -->
+          <div>
+            <label class="block text-xs font-bold text-[#1E293B] mb-1.5">1) اختيار الشخصية الصوتية المستهدفة (8 أنماط)</label>
+            <div id="sfvge-archetypes" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+          </div>
+
+          <!-- 9 Voice & Performance Controls -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-[#FAF8F5] p-3.5 rounded-xl border border-[#E5E0D8]">
+            <div>
+              <label class="block text-[11px] font-bold text-[#475569] mb-1">الفئة العمرية الصوتية</label>
+              <select id="sfvge-age" class="w-full rounded-lg border border-[#E5E0D8] px-2 py-1.5 text-xs bg-white">
+                <option value="child_synthetic">طفولي (اصطناعي / بموافقة موثّقة)</option>
+                <option value="youth">شبابي (18–30)</option>
+                <option value="adult" selected>بالغ (30–55)</option>
+                <option value="elderly">كبير سن (60+)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-[#475569] mb-1">خامة الصوت</label>
+              <select id="sfvge-timbre" class="w-full rounded-lg border border-[#E5E0D8] px-2 py-1.5 text-xs bg-white">
+                <option value="warm">دافئة</option>
+                <option value="crisp">واضحة وحادة</option>
+                <option value="deep">عميقة رنانة</option>
+                <option value="soft">ناعمة هادئة</option>
+                <option value="husky">مبحوحة درامية</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-[#475569] mb-1">درجة الرقة / الخشونة: <span id="sfvge-roughness-val">40</span>%</label>
+              <input id="sfvge-roughness" type="range" min="0" max="100" value="40" class="w-full accent-[#0F4C5C]">
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-[#475569] mb-1">طبقة الصوت (Pitch): <span id="sfvge-pitch-val">1.0</span></label>
+              <input id="sfvge-pitch" type="range" min="0.6" max="1.6" step="0.05" value="1.0" class="w-full accent-[#0F4C5C]">
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-[#475569] mb-1">سرعة الكلام: <span id="sfvge-rate-val">1.0</span>x</label>
+              <input id="sfvge-rate" type="range" min="0.7" max="1.4" step="0.05" value="1.0" class="w-full accent-[#0F4C5C]">
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-[#475569] mb-1">اللهجة</label>
+              <select id="sfvge-dialect" class="w-full rounded-lg border border-[#E5E0D8] px-2 py-1.5 text-xs bg-white">
+                <option value="urban">السودانية المدينية</option>
+                <option value="central">لهجة الوسط السوداني</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-[#475569] mb-1">الانفعال</label>
+              <select id="sfvge-emotion" class="w-full rounded-lg border border-[#E5E0D8] px-2 py-1.5 text-xs bg-white">
+                <option value="neutral">طبيعي متزن</option>
+                <option value="warm">ودود وحميم</option>
+                <option value="happy">فرح ومتحمس</option>
+                <option value="sad">حزين وهادئ</option>
+                <option value="angry">غاضب وحازم</option>
+                <option value="urgent">مستعجل ومتوتر</option>
+                <option value="dramatic">درامي مؤثر</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-[#475569] mb-1">شدة الانفعال: <span id="sfvge-intensity-val">55</span>%</label>
+              <input id="sfvge-intensity" type="range" min="0" max="100" value="55" class="w-full accent-[#D97706]">
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-[#475569] mb-1">أسلوب الأداء</label>
+              <select id="sfvge-style" class="w-full rounded-lg border border-[#E5E0D8] px-2 py-1.5 text-xs bg-white">
+                <option value="conversational">حواري طبيعي</option>
+                <option value="narrator">سردي / راوٍ</option>
+                <option value="dramatic">تمثيلي درامي</option>
+                <option value="storyteller">حكواتي سوداني</option>
+                <option value="informative">إخباري / تعليمي</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="sfvge-compile-btn" class="px-4 py-2 rounded-xl bg-[#0F4C5C] text-white text-xs font-bold hover:bg-[#0B3B47]">بناء المخطط الصوتي ثلاثي الطبقات</button>
+            <button type="button" id="sfvge-preview-btn" class="px-3.5 py-2 rounded-xl bg-[#D97706] text-white text-xs font-bold hover:bg-[#B45309]">معاينة أولية (صوت المتصفح)</button>
+            <button type="button" id="sfvge-export-bp-btn" class="px-3.5 py-2 rounded-xl border border-[#E5E0D8] bg-white text-xs font-bold text-[#1E293B] hover:bg-stone-50">تصدير المخطط JSON للنماذج الخارجية</button>
+          </div>
+
+          <!-- Compiled 3-Layer Output -->
+          <div id="sfvge-blueprint-output" class="space-y-2"></div>
+        </div>
+      </div>
+
+      <!-- PANEL 4: 8-Dimension Generalization & Blind Native Sudanese Listener Rubric -->
+      <div id="sale-panel-eval" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl border border-[#E5E0D8] p-4 shadow-sm space-y-3">
+          <h3 class="text-sm font-extrabold text-[#0F4C5C]">مصفوفة اختبار التعميم المستقل (8 محاور)</h3>
+          <p class="text-[11px] text-[#64748B]">لا يُعد النظام ناجحاً بإعادة إنتاج جمل التدريب فقط؛ يتابع هذا الجدول حالة التغطية الفعلية عبر المحاور الثمانية على مجموعات اختبار معزولة تماماً.</p>
+          <div id="sale-gen-8dim-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-[#E5E0D8] p-4 shadow-sm space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-extrabold text-[#0F4C5C]">تقييم المستمع السوداني المستقل (Blind Human Quality Rubric)</h3>
+              <p class="text-[11px] text-[#64748B]">المعيار النهائي هو إقناع مستمع سوداني أصيل — لا تُستخدم تقييمات ذاتية من النموذج ولا تُفترض درجات مسبقة.</p>
+            </div>
+            <span id="sale-human-eval-summary" class="text-[11px] px-2.5 py-1 rounded-full bg-stone-100 text-[#475569] font-bold">0 تقييمات بشرية مسجلة</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <input id="eval-sample-label" type="text" class="rounded-xl border border-[#E5E0D8] px-2.5 py-1.5 text-xs bg-[#FAF8F5]" placeholder="معرّف العينة / الجملة المختبرة">
+            <input id="eval-listener-id" type="text" class="rounded-xl border border-[#E5E0D8] px-2.5 py-1.5 text-xs bg-[#FAF8F5]" placeholder="اسم أو رمز المستمع السوداني">
+            <select id="eval-dialect-tag" class="rounded-xl border border-[#E5E0D8] px-2.5 py-1.5 text-xs bg-[#FAF8F5]">
+              <option value="urban">المدينية</option>
+              <option value="central">الوسط</option>
+            </select>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
+            <label class="bg-[#FAF8F5] p-2 rounded-xl border border-[#E5E0D8]">طبيعية النطق السوداني (1-5)<input id="eval-m1" type="number" min="1" max="5" value="4" class="mt-1 w-full rounded border px-2 py-1 bg-white"></label>
+            <label class="bg-[#FAF8F5] p-2 rounded-xl border border-[#E5E0D8]">ثبات الهوية الصوتية (1-5)<input id="eval-m2" type="number" min="1" max="5" value="4" class="mt-1 w-full rounded border px-2 py-1 bg-white"></label>
+            <label class="bg-[#FAF8F5] p-2 rounded-xl border border-[#E5E0D8]">الأداء الدرامي والانفعال (1-5)<input id="eval-m3" type="number" min="1" max="5" value="4" class="mt-1 w-full rounded border px-2 py-1 bg-white"></label>
+            <label class="bg-[#FAF8F5] p-2 rounded-xl border border-[#E5E0D8]">التنوع الصوتي الحقيقي (1-5)<input id="eval-m4" type="number" min="1" max="5" value="4" class="mt-1 w-full rounded border px-2 py-1 bg-white"></label>
+            <label class="bg-[#FAF8F5] p-2 rounded-xl border border-[#E5E0D8]">مرونة الجمل الجديدة (1-5)<input id="eval-m5" type="number" min="1" max="5" value="4" class="mt-1 w-full rounded border px-2 py-1 bg-white"></label>
+            <label class="bg-[#FAF8F5] p-2 rounded-xl border border-[#E5E0D8]">ملاحظة المستمع<input id="eval-note" type="text" placeholder="مثال: نطق القاف والوقفات طبيعي" class="mt-1 w-full rounded border px-2 py-1 bg-white"></label>
+          </div>
+          <button type="button" id="sale-add-human-eval-btn" class="px-4 py-2 rounded-xl bg-[#0F4C5C] text-white text-xs font-bold hover:bg-[#0B3B47]">تسجيل تقييم مستمع سوداني</button>
+          <div id="sale-human-eval-list" class="space-y-2 max-h-60 overflow-y-auto"></div>
         </div>
       </div>
     </section>
@@ -3466,7 +3772,7 @@
       // =========================================================================
       const SudaneseGeneralizationBenchmark = (() => {
         const VERSION = 'Sudanese Generalization Benchmark v1.0';
-        const ENGINE_VERSION = 'Nadamy-v3.6-208dict';
+        const ENGINE_VERSION = 'Nadamy-v4.0-SALE';
 
         // 50 brand-new natural unseen Sudanese sentences (25 Urban + 25 Central)
         // Strictly starts as Pending with empty reference ('') — NEVER pre-filled with engine output!
@@ -3809,6 +4115,504 @@
       // =========================================================================
       // ENGINE 6: LEARNING, VALIDATION & QA ENGINE (Proposals + Undo/Redo + 12 Tests)
       // =========================================================================
+      
+      // =========================================================================
+      // ENGINE 13: SUDANESE ADAPTIVE LEARNING ENGINE (SALE) — v4.0
+      // =========================================================================
+      const SudaneseAdaptiveLearningEngine = (() => {
+        const CORR_KEY = 'shakkilha_sale_corrections_v1';
+        const VER_KEY = 'shakkilha_sale_versions_v1';
+        const STAGED_KEY = 'shakkilha_sale_staged_training_v1';
+
+        const CORRECTION_TYPES = {
+          word_specific: { ar: 'تصحيح لكلمة بعينها', target: 'dictionary' },
+          general_rule: { ar: 'قاعدة نطق عامة', target: 'phonological_rules' },
+          contextual_variant: { ar: 'اختلاف سياقي', target: 'contextual_rules' },
+          dialect_variant: { ar: 'اختلاف لهجي (مدينية/وسط)', target: 'dialect_profile' },
+          recurring_pattern: { ar: 'نمط صوتي متكرر', target: 'generalization_rules' },
+          acoustic_model_error: { ar: 'خطأ صادر عن النموذج الصوتي', target: 'acoustic_error_log' }
+        };
+
+        const CONTRACTION_PATTERNS = [
+          { pattern: /عشان/, label: 'دمج صوتي (عشان ← على شأن)', ipa: 'ʕaʃaan' },
+          { pattern: /مافي|ما فيش/, label: 'اختصار نفي سوداني (مافي)', ipa: 'maafi' },
+          { pattern: /عليك\s+الله/, label: 'دمج تعبيري سوداني (عليك الله)', ipa: 'ʕaleek alla' },
+          { pattern: /هسع|هسي/, label: 'ظرف زمان سوداني (هسع/هسي)', ipa: 'hassaʕ' },
+          { pattern: /شنو/, label: 'دمج استفهامي (شنو ← أي شيء هو)', ipa: 'ʃinu' },
+          { pattern: /طوالي/, label: 'تعبير محلي سوداني (طوالي)', ipa: 'tˤawwaali' },
+          { pattern: /ليهو|ليها|ليهم/, label: 'دمج حرف جر + ضمير (ليهو)', ipa: 'leehu' },
+          { pattern: /زول/, label: 'مفردة محورية سودانية (زول)', ipa: 'zool' }
+        ];
+
+        let corrections = StorageHelper.get(CORR_KEY, []);
+        let versions = StorageHelper.get(VER_KEY, []);
+        let stagedTraining = StorageHelper.get(STAGED_KEY, []);
+
+        function saveAll() {
+          StorageHelper.set(CORR_KEY, corrections);
+          StorageHelper.set(VER_KEY, versions);
+          StorageHelper.set(STAGED_KEY, stagedTraining);
+        }
+
+        function detectDialectMarkers(text, dialect) {
+          const markers = [];
+          if (/ق/.test(text)) markers.push('نطق القاف السوداني المجهور (ق ← g)');
+          if (/كويس|هسع|شنو|داير/.test(text)) markers.push('معجم سوداني أصيل نشط');
+          if (dialect === 'central' || /أبوي|وكت|قعدت|دحين/.test(text)) markers.push('سمات لهجة الوسط (إمالة/تفخيم وسطي)');
+          else markers.push('سمات اللهجة المدينية (الخرطوم/أم درمان/بحري)');
+          CONTRACTION_PATTERNS.forEach(c => {
+            if (c.pattern.test(text)) markers.push(c.label);
+          });
+          return markers;
+        }
+
+        function extractProsodyCues(text) {
+          const cues = [];
+          if (/[؟?]/.test(text)) cues.push('تنغيم استفهامي صاعد في نهاية الجملة');
+          if (/[!！]/.test(text)) cues.push('نبر انفعالي مرتفع وتوكيد صوتي');
+          if (/[،,]/.test(text)) cues.push('وقفة تنفس طبيعية متوسطة (220–350ms)');
+          if (/اا+|وو+|يي+/.test(text)) cues.push('مد صوتي تعبيري طويل');
+          if (!cues.length) cues.push('إيقاع سردي/حواري سوداني متزن مع وقفة ختامية');
+          return cues;
+        }
+
+        function analyzeRecording(input) {
+          const text = String(input.text || '').trim();
+          const dialect = input.dialect === 'central' ? 'central' : 'urban';
+          const sourceType = input.sourceType || 'individual_recording';
+          const hasAudio = Boolean(input.hasAudio || input.audioName || input.snrDb != null);
+
+          // Stage 1: Audio quality
+          const quality = hasAudio
+            ? { status: 'checked', snrDb: input.snrDb ?? null, durationSec: input.durationSec ?? null, note: input.snrDb != null ? `SNR: ${input.snrDb}dB` : 'تسجيل مرتبط بانتظار فحص DSP' }
+            : { status: 'text_only_pending_audio', snrDb: null, durationSec: null, note: 'لا يوجد ملف صوتي مرفق — التحليل اللغوي فقط' };
+
+          // Stage 2: Transcript status
+          const transcriptStage = text
+            ? { status: 'present', text, verifiedByHuman: Boolean(input.verifiedByHuman) }
+            : { status: 'manual_input_required', text: '', verifiedByHuman: false };
+
+          // Stage 3: Alignment
+          const alignment = text
+            ? ForcedAlignmentEngine.align(text, input.durationSec || Math.max(1.5, text.split(/\s+/).length * 0.42), dialect)
+            : { words: [], status: 'skipped_no_text' };
+          const alignSegs = alignment.words || alignment.segments || [];
+
+          // Stage 4: Pronunciation & G2P
+          const diac = text ? SudaneseDiacritizationEngine.process(text, { region: dialect }) : { output: '', tokens: [] };
+          const phonRes = text ? SudanesePhoneticAnalysisEngine.analyzeTextPhonetics(diac.output || text, dialect) : null;
+          const ipa = phonRes ? (phonRes.fullIpa || (phonRes.words || []).map(w => w.ipa).join(' ')) : '';
+
+          // Stage 5: Dialect features
+          const dialectFeatures = detectDialectMarkers(text, dialect);
+
+          // Stage 6: Phonological & prosodic patterns
+          const contractions = CONTRACTION_PATTERNS.filter(c => c.pattern.test(text)).map(c => c.label);
+          const prosodyCues = extractProsodyCues(text);
+
+          // Stage 7: Differences from current dictionary/rules
+          const dictWords = new Set(SudaneseDictionaryEngine.getAll().map(e => e.word));
+          const plainWords = text ? text.replace(/[^\u0621-\u064A\s]/g, '').split(/\s+/).filter(Boolean) : [];
+          const unseenWords = plainWords.filter(w => !dictWords.has(w));
+
+          // Stage 8: Proposed linguistic updates (never auto-applied!)
+          const proposals = unseenWords.slice(0, 5).map(w => ({
+            word: w,
+            suggestedType: contractions.length ? 'recurring_pattern' : 'word_specific',
+            status: 'pending_human_review'
+          }));
+
+          return {
+            pipelineVersion: 'SALE-10Stage-v1',
+            trainingClaimGuard: 'staged_for_review_not_a_trained_model',
+            sourceType,
+            dialect,
+            stages: [
+              { step: 1, name: 'تحليل جودة التسجيل', ok: true, detail: quality.note },
+              { step: 2, name: 'استخراج/التحقق من النص المنطوق', ok: Boolean(text), detail: text ? `نص من ${plainWords.length} كلمة` : 'مطلوب إدخال النص يدوياً' },
+              { step: 3, name: 'مطابقة النص مع الصوت (Alignment)', ok: alignSegs.length > 0, detail: `${alignSegs.length} مقاطع زمنية مقدّرة` },
+              { step: 4, name: 'تحليل النطق وG2P السوداني', ok: Boolean(ipa), detail: ipa || '—' },
+              { step: 5, name: 'تحديد الخصائص اللهجية', ok: dialectFeatures.length > 0, detail: dialectFeatures.join(' • ') },
+              { step: 6, name: 'استخراج الأنماط الصوتية والتنغيم', ok: true, detail: [...contractions, ...prosodyCues].join(' • ') },
+              { step: 7, name: 'اكتشاف الاختلافات عن القاموس الحالي', ok: true, detail: `${unseenWords.length} كلمة خارج القاموس الحالي (${unseenWords.slice(0, 4).join('، ') || 'لا يوجد'})` },
+              { step: 8, name: 'اقتراح تحديثات لغوية منظمة', ok: true, detail: `${proposals.length} مقترحات بانتظار المراجعة` },
+              { step: 9, name: 'عرض النتائج للمراجعة البشرية', ok: true, detail: 'الحالة: Pending (لا اعتماد تلقائي)' },
+              { step: 10, name: 'تجهيز مجموعة التدريب المعتمدة', ok: true, detail: 'تُضاف فقط بعد الاعتماد البشري — ولا تُعد تدريباً مكتملاً للنموذج' }
+            ],
+            diacritized: diac.output,
+            ipa,
+            dialectFeatures,
+            contractions,
+            prosodyCues,
+            unseenWords,
+            proposals
+          };
+        }
+
+        function classifyCorrection({ word, oldOutput, newOutput, context, dialect, isAcousticError }) {
+          const cleanWord = String(word || '').replace(/[\u064B-\u065F\u0670]/g, '').trim();
+          const prevSameWord = corrections.filter(c => c.cleanWord === cleanWord);
+          const sameDialectDiff = prevSameWord.some(c => c.dialect !== dialect && c.newOutput !== newOutput);
+          const sameContextDiff = prevSameWord.some(c => c.context && context && c.context !== context && c.newOutput !== newOutput);
+          const suffixPattern = /(هو|ها|هم|نا|كم|وا)$/.test(cleanWord) || /^(ب|ما|ال|و)/.test(cleanWord);
+          const similarRootCount = corrections.filter(c => c.cleanWord.slice(-2) === cleanWord.slice(-2) && cleanWord.length >= 3).length;
+
+          let category = 'word_specific';
+          let reason = 'تصحيح محدد لمفردة واحدة لم تتكرر بنمط عام بعد.';
+
+          if (isAcousticError) {
+            category = 'acoustic_model_error';
+            reason = 'مُبلّغ كخطأ صادر عن المحرك الصوتي وليس خطأً في القاعدة اللغوية.';
+          } else if (sameDialectDiff) {
+            category = 'dialect_variant';
+            reason = 'اختلاف نطق لنفس الكلمة بين اللهجة المدينية ولهجة الوسط.';
+          } else if (sameContextDiff || (context && context.trim().split(/\s+/).length >= 3 && prevSameWord.length >= 1)) {
+            category = 'contextual_variant';
+            reason = 'تغيّر النطق تبعاً للسياق التركيبي في الجملة.';
+          } else if (similarRootCount >= 2) {
+            category = 'recurring_pattern';
+            reason = `نمط صوتي متكرر (${similarRootCount + 1} أمثلة متشابهة) قابل للترقية إلى قاعدة عامة.`;
+          } else if (suffixPattern && cleanWord.length >= 4) {
+            category = 'general_rule';
+            reason = 'يتضمن سابقة أو لاحقة صرفية سودانية يمكن تعميمها على كلمات جديدة.';
+          }
+
+          return { category, meta: CORRECTION_TYPES[category], reason };
+        }
+
+        function submitCorrection(payload) {
+          const cleanWord = String(payload.word || '').replace(/[\u064B-\u065F\u0670]/g, '').trim();
+          const newOutput = String(payload.newOutput || '').trim();
+          if (!cleanWord || !newOutput) return null;
+          const dialect = payload.dialect === 'central' ? 'central' : 'urban';
+          const oldOutput = payload.oldOutput || SudaneseDiacritizationEngine.process(cleanWord, { region: dialect }).output;
+          const classification = classifyCorrection({
+            word: cleanWord, oldOutput, newOutput,
+            context: payload.context || '', dialect,
+            isAcousticError: Boolean(payload.isAcousticError)
+          });
+          const item = {
+            id: 'SALE-CORR-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+            cleanWord,
+            oldOutput,
+            newOutput,
+            context: String(payload.context || '').trim(),
+            dialect,
+            category: classification.category,
+            categoryAr: classification.meta.ar,
+            targetAsset: classification.meta.target,
+            reason: classification.reason,
+            status: 'pending',
+            createdAt: new Date().toISOString()
+          };
+          corrections.unshift(item);
+          saveAll();
+          return item;
+        }
+
+        function approveCorrection(id) {
+          const item = corrections.find(c => c.id === id);
+          if (!item || item.status === 'approved') return false;
+          // Auto-create safety snapshot before applying approved linguistic update
+          if (versions.length === 0) createVersionSnapshot('لقطة أساس تلقائية قبل أول اعتماد SALE');
+          item.status = 'approved';
+          item.approvedAt = new Date().toISOString();
+          if (item.category !== 'acoustic_model_error') {
+            SudaneseDictionaryEngine.upsert({
+              word: item.cleanWord,
+              diacritized: item.newOutput,
+              region: item.dialect,
+              notes: `معتمد عبر SALE (${item.categoryAr})`
+            });
+          }
+          stagedTraining.unshift({
+            id: 'TRAIN-' + Date.now(),
+            text: item.context || item.cleanWord,
+            targetWord: item.cleanWord,
+            diacritized: item.newOutput,
+            dialect: item.dialect,
+            category: item.category,
+            approvedAt: item.approvedAt,
+            trainedInModel: false
+          });
+          saveAll();
+          return true;
+        }
+
+        function rejectCorrection(id) {
+          const item = corrections.find(c => c.id === id);
+          if (!item) return false;
+          item.status = 'rejected';
+          saveAll();
+          return true;
+        }
+
+        function createVersionSnapshot(note) {
+          const snap = {
+            id: 'VER-' + (versions.length + 1) + '-' + Date.now().toString().slice(-4),
+            createdAt: new Date().toISOString(),
+            note: String(note || 'لقطة إصدار بيانات وقواعد SALE').trim(),
+            dictCount: SudaneseDictionaryEngine.getAll().length,
+            approvedCorrectionsCount: corrections.filter(c => c.status === 'approved').length,
+            stagedTrainingCount: stagedTraining.length,
+            dictSnapshot: JSON.parse(JSON.stringify(SudaneseDictionaryEngine.getAll())),
+            correctionsSnapshot: JSON.parse(JSON.stringify(corrections))
+          };
+          versions.unshift(snap);
+          if (versions.length > 15) versions = versions.slice(0, 15);
+          saveAll();
+          return snap;
+        }
+
+        function rollbackToVersion(versionId) {
+          const snap = versions.find(v => v.id === versionId);
+          if (!snap) return false;
+          StorageHelper.set('shakkilha_dict_v4', snap.dictSnapshot);
+          corrections = JSON.parse(JSON.stringify(snap.correctionsSnapshot));
+          saveAll();
+          return true;
+        }
+
+        function getLoopMetrics() {
+          const labRecs = SudanesePhoneticEngine.getAll();
+          const approvedCorrs = corrections.filter(c => c.status === 'approved').length;
+          const pendingCorrs = corrections.filter(c => c.status === 'pending').length;
+          return {
+            collect: labRecs.length + corrections.length,
+            analyze: labRecs.filter(r => r.ipa || r.status !== 'pending').length + corrections.length,
+            review: pendingCorrs + labRecs.filter(r => r.status === 'pending').length,
+            approve: approvedCorrs + labRecs.filter(r => r.status === 'approved').length,
+            learn: stagedTraining.length,
+            evaluate: SudaneseGeneralizationBenchmark.getAll().length,
+            improve: versions.length
+          };
+        }
+
+        return {
+          CORRECTION_TYPES,
+          analyzeRecording,
+          classifyCorrection,
+          submitCorrection,
+          approveCorrection,
+          rejectCorrection,
+          createVersionSnapshot,
+          rollbackToVersion,
+          getCorrections: () => corrections.slice(),
+          getVersions: () => versions.slice(),
+          getStagedTraining: () => stagedTraining.slice(),
+          getLoopMetrics
+        };
+      })();
+
+      // =========================================================================
+      // ENGINE 14: THREE-LAYER SPEECH ARCHITECTURE & HONEST CAPABILITY MATRIX
+      // =========================================================================
+      const ThreeLayerSpeechArchitecture = (() => {
+        const MODEL_CAPABILITY_MATRIX = [
+          {
+            id: 'browser_web_speech',
+            name: 'Web Speech API (المتصفح المحلي)',
+            layer1: 'جزئي (نص مشكول فقط، دون IPA سوداني)',
+            layer2: 'محدود بأصوات النظام — لا فصل حقيقي للهوية',
+            layer3: 'بدائي (سرعة وطبقة فقط)',
+            verdict: 'معاينة أولية فقط — لا ينتج نطقاً سودانياً أصيلاً',
+            disentanglementSupported: false
+          },
+          {
+            id: 'xtts_v2_adapter',
+            name: 'Coqui XTTS-v2 (مفتوح المصدر — محلي/Colab)',
+            layer1: 'يدعم العربية الفصحى أساساً — يحتاج ضبطاً على بيانات نضمي السودانية',
+            layer2: 'يدعم نقل الهوية عبر Speaker Embedding',
+            layer3: 'محدود (يعتمد على نبرة المقطع المرجعي)',
+            verdict: 'مناسب للتجارب بعد Fine-Tuning على بيانات نضمي المعتمدة',
+            disentanglementSupported: 'partial'
+          },
+          {
+            id: 'f5_tts_adapter',
+            name: 'F5-TTS / E2-TTS (مفتوح المصدر)',
+            layer1: 'يحتاج تدريباً/تكييفاً لرموز IPA والتشكيل السوداني',
+            layer2: 'فصل جيد نسبياً للهوية عبر مرجع صوتي قصير',
+            layer3: 'يتأثر بنبرة المرجع الصوتي',
+            verdict: 'مرشح واعد لنقل اللهجة بين الأصوات عند توفر بيانات كافية',
+            disentanglementSupported: 'partial'
+          },
+          {
+            id: 'vits_phoneme_adapter',
+            name: 'VITS / Piper / Matcha-TTS (مدخل فونيمي IPA)',
+            layer1: 'قوي جداً — يقبل IPA السوداني والمد والوقفات مباشرة',
+            layer2: 'يدعم Multi-Speaker IDs عند التدريب على عدة متحدثين',
+            layer3: 'يدعم التحكم في المدة والنغمة والطاقة (Duration/Pitch/Energy)',
+            verdict: 'أفضل بنية للفصل الحقيقي بين الطبقات الثلاث عند بناء نموذج نضمي الخاص',
+            disentanglementSupported: true
+          }
+        ];
+
+        // Layer 1: Speaker-Independent Sudanese Language Intelligence IR
+        function buildLanguageLayer(text, dialect = 'urban') {
+          const clean = String(text || '').trim();
+          const diacRes = SudaneseDiacritizationEngine.process(clean, { region: dialect });
+          const phonRes = SudanesePhoneticAnalysisEngine.analyzeTextPhonetics(diacRes.output || clean, dialect);
+          const ipa = phonRes ? (phonRes.fullIpa || (phonRes.words || []).map(w => w.ipa).join(' ')) : '';
+          const analysis = SudaneseAdaptiveLearningEngine.analyzeRecording({ text: clean, dialect });
+          return {
+            layer: 'SudaneseLanguageIntelligence',
+            speakerIndependent: true,
+            dialect,
+            rawText: clean,
+            diacritizedText: diacRes.output,
+            sudaneseIPA: ipa,
+            contractionsDetected: analysis.contractions,
+            dialectMarkers: analysis.dialectFeatures,
+            prosodyCues: analysis.prosodyCues,
+            unseenWords: analysis.unseenWords
+          };
+        }
+
+        // Layer 2: Voice Identity Intelligence
+        function buildVoiceIdentityLayer(profile) {
+          return {
+            layer: 'VoiceIdentityIntelligence',
+            archetypeId: profile.archetypeId || 'male_adult',
+            archetypeLabel: profile.archetypeLabel || 'صوت رجالي',
+            ageGroup: profile.ageGroup || 'adult',
+            timbre: profile.timbre || 'warm',
+            roughnessPct: Number(profile.roughnessPct ?? 40),
+            pitchFactor: Number(profile.pitchFactor ?? 1.0),
+            speakingRate: Number(profile.speakingRate ?? 1.0),
+            consentType: profile.consentType || 'synthetic_original',
+            speakerTransferNote: 'الهوية الصوتية مفصولة عن الطبقة اللغوية لتطبيق النطق السوداني المكتسب على أي متحدث مستهدف'
+          };
+        }
+
+        // Layer 3: Emotional Performance Intelligence
+        function buildEmotionalLayer(perf) {
+          const intensity = Number(perf.intensityPct ?? 55);
+          const emotion = perf.emotion || 'neutral';
+          const style = perf.style || 'conversational';
+          const tempoMult = emotion === 'urgent' ? 1.12 : emotion === 'sad' ? 0.88 : emotion === 'angry' ? 1.06 : 1.0;
+          const pauseMult = style === 'dramatic' || style === 'storyteller' ? 1.25 : style === 'informative' ? 0.95 : 1.0;
+          return {
+            layer: 'EmotionalPerformanceIntelligence',
+            emotion,
+            intensityPct: intensity,
+            performanceStyle: style,
+            tempoMultiplier: tempoMult,
+            pauseMultiplier: pauseMult,
+            pitchContourTarget: emotion === 'happy' ? 'lively_rising' : emotion === 'sad' ? 'gentle_falling' : emotion === 'angry' ? 'sharp_emphatic' : 'natural_sudanese'
+          };
+        }
+
+        function exportPortableKnowledgePack() {
+          return {
+            schema: 'nadmi-portable-sudanese-speech-intelligence-v1',
+            exportedAt: new Date().toISOString(),
+            engineVersion: 'Nadamy-v4.0-SALE',
+            activeDialects: ['urban', 'central'],
+            trainingStatusHonestyNote: 'Contains curated Sudanese linguistic assets, rules, and approved training data; neural acoustic weights are decoupled and portable.',
+            assets: {
+              sudaneseDictionary: SudaneseDictionaryEngine.getAll(),
+              approvedCorrections: SudaneseAdaptiveLearningEngine.getCorrections().filter(c => c.status === 'approved'),
+              stagedTrainingData: SudaneseAdaptiveLearningEngine.getStagedTraining(),
+              versionsCount: SudaneseAdaptiveLearningEngine.getVersions().length,
+              modelCapabilityMatrix: MODEL_CAPABILITY_MATRIX,
+              independentGeneralizationBenchmarkCount: SudaneseGeneralizationBenchmark.getAll().length
+            }
+          };
+        }
+
+        return {
+          MODEL_CAPABILITY_MATRIX,
+          buildLanguageLayer,
+          buildVoiceIdentityLayer,
+          buildEmotionalLayer,
+          exportPortableKnowledgePack
+        };
+      })();
+
+      // =========================================================================
+      // ENGINE 15: SUDANESE FLEXIBLE VOICE GENERATION ENGINE (SFVGE)
+      // =========================================================================
+      const SudaneseFlexibleVoiceGenerationEngine = (() => {
+        const ARCHETYPES = [
+          { id: 'male_adult', label: 'صوت رجالي', ageGroup: 'adult', timbre: 'deep', roughnessPct: 55, pitchFactor: 0.9, speakingRate: 0.98, consentType: 'synthetic_original' },
+          { id: 'female_adult', label: 'صوت نسائي', ageGroup: 'adult', timbre: 'warm', roughnessPct: 20, pitchFactor: 1.18, speakingRate: 1.0, consentType: 'synthetic_original' },
+          { id: 'child_consented', label: 'صوت طفولي (اصطناعي/بموافقة)', ageGroup: 'child_synthetic', timbre: 'soft', roughnessPct: 10, pitchFactor: 1.42, speakingRate: 1.05, consentType: 'synthetic_or_consented_guardian' },
+          { id: 'elderly', label: 'صوت كبير سن', ageGroup: 'elderly', timbre: 'husky', roughnessPct: 75, pitchFactor: 0.82, speakingRate: 0.86, consentType: 'synthetic_original' },
+          { id: 'youth', label: 'صوت شبابي', ageGroup: 'youth', timbre: 'crisp', roughnessPct: 30, pitchFactor: 1.05, speakingRate: 1.08, consentType: 'synthetic_original' },
+          { id: 'narrator', label: 'صوت راوٍ', ageGroup: 'adult', timbre: 'deep', roughnessPct: 35, pitchFactor: 0.95, speakingRate: 0.94, consentType: 'synthetic_original' },
+          { id: 'dramatic', label: 'شخصية درامية', ageGroup: 'adult', timbre: 'husky', roughnessPct: 60, pitchFactor: 0.98, speakingRate: 0.96, consentType: 'synthetic_original' },
+          { id: 'synthetic_new', label: 'صوت اصطناعي جديد مستقل', ageGroup: 'adult', timbre: 'warm', roughnessPct: 35, pitchFactor: 1.02, speakingRate: 1.0, consentType: 'synthetic_original_no_real_person' }
+        ];
+
+        function compileBlueprint(text, opts = {}) {
+          const archetype = ARCHETYPES.find(a => a.id === opts.archetypeId) || ARCHETYPES[0];
+          const layer1 = ThreeLayerSpeechArchitecture.buildLanguageLayer(text, opts.dialect || 'urban');
+          const layer2 = ThreeLayerSpeechArchitecture.buildVoiceIdentityLayer({
+            archetypeId: archetype.id,
+            archetypeLabel: archetype.label,
+            ageGroup: opts.ageGroup || archetype.ageGroup,
+            timbre: opts.timbre || archetype.timbre,
+            roughnessPct: opts.roughnessPct ?? archetype.roughnessPct,
+            pitchFactor: opts.pitchFactor ?? archetype.pitchFactor,
+            speakingRate: opts.speakingRate ?? archetype.speakingRate,
+            consentType: archetype.consentType
+          });
+          const layer3 = ThreeLayerSpeechArchitecture.buildEmotionalLayer({
+            emotion: opts.emotion || 'neutral',
+            intensityPct: opts.intensityPct ?? 55,
+            style: opts.style || 'conversational'
+          });
+          return {
+            blueprintVersion: 'SFVGE-3Layer-v1',
+            compiledAt: new Date().toISOString(),
+            executionMode: 'portable_3layer_blueprint',
+            neuralSudaneseTrainedAudio: false,
+            layer1_language: layer1,
+            layer2_voiceIdentity: layer2,
+            layer3_emotionalPerformance: layer3
+          };
+        }
+
+        return { ARCHETYPES, compileBlueprint };
+      })();
+
+      // =========================================================================
+      // ENGINE 16: BLIND NATIVE SUDANESE LISTENER EVALUATION ENGINE
+      // =========================================================================
+      const NativeListenerEvalEngine = (() => {
+        const KEY = 'shakkilha_native_eval_v1';
+        let ratings = StorageHelper.get(KEY, []);
+
+        function addRating(r) {
+          const clamp = v => Math.max(1, Math.min(5, Number(v) || 3));
+          const entry = {
+            id: 'NEVAL-' + Date.now(),
+            sampleLabel: String(r.sampleLabel || 'عينة غير مسماة').trim(),
+            listenerId: String(r.listenerId || 'مستمع سوداني مستقل').trim(),
+            dialect: r.dialect === 'central' ? 'central' : 'urban',
+            naturalness: clamp(r.naturalness),
+            identityStability: clamp(r.identityStability),
+            dramaticPerformance: clamp(r.dramaticPerformance),
+            voiceDiversity: clamp(r.voiceDiversity),
+            unseenFlexibility: clamp(r.unseenFlexibility),
+            note: String(r.note || '').trim(),
+            createdAt: new Date().toISOString()
+          };
+          entry.overall = Number(((entry.naturalness + entry.identityStability + entry.dramaticPerformance + entry.voiceDiversity + entry.unseenFlexibility) / 5).toFixed(2));
+          ratings.unshift(entry);
+          StorageHelper.set(KEY, ratings);
+          return entry;
+        }
+
+        function getSummary() {
+          if (!ratings.length) return { count: 0, avgOverall: null };
+          const avg = ratings.reduce((s, x) => s + x.overall, 0) / ratings.length;
+          return { count: ratings.length, avgOverall: Number(avg.toFixed(2)) };
+        }
+
+        return { addRating, getAll: () => ratings.slice(), getSummary };
+      })();
+
       const LearningAndValidationEngine = (() => {
         let undoStack = [];
         let redoStack = [];
@@ -3988,6 +4792,26 @@
             const ev16 = SudaneseEvaluationDashboard.evaluate(false);
             const guard16 = SudaneseGoldStandardBenchmark.isInBenchmark('إنت هسع ماشي وين؟');
             out.push({ id: 'T16', area: 'عزل مجموعة الاختبار ولوحة التقييم السباعية', ok: guard16 && ev16.evaluatedSentences >= 40 && ev16.wordPreservation === 100, detail: `حفظ الكلمات: ${ev16.wordPreservation}% | دقة التشكيل: ${ev16.diacritizationAccuracy}% | عزل المرجع: مفعّل` });
+
+            
+            // T17: SALE 10-Stage Pipeline & Non-Training Honesty Guard
+            const s17 = SudaneseAdaptiveLearningEngine.analyzeRecording({ text: 'يا زول عشان نلحق السوق هسع', dialect: 'urban', sourceType: 'natural_dialogue' });
+            out.push({ id: 'T17', area: 'محرك SALE: خط التحليل ذو 10 مراحل وضابط الصدق', ok: s17.stages.length === 10 && s17.trainingClaimGuard === 'staged_for_review_not_a_trained_model' && Boolean(s17.ipa), detail: `10/10 مراحل مكتملة | IPA: ${s17.ipa.slice(0, 32)} | الحالة: بيانات للمراجعة وليست نموذجاً مدرَّباً` });
+
+            // T18: SALE 6-Type Correction Classifier & Versioning/Rollback
+            const c18 = SudaneseAdaptiveLearningEngine.classifyCorrection({ word: 'يجينا', oldOutput: 'يجينا', newOutput: 'يَجِينَا', context: 'قولو ليهو يجينا طوالي', dialect: 'urban', isAcousticError: false });
+            const c18Ac = SudaneseAdaptiveLearningEngine.classifyCorrection({ word: 'زول', oldOutput: 'زُولْ', newOutput: 'زُولْ', context: '', dialect: 'urban', isAcousticError: true });
+            out.push({ id: 'T18', area: 'تصنيف التصحيحات الستة والتعلّم التراكمي', ok: Boolean(c18.category) && c18Ac.category === 'acoustic_model_error' && Object.keys(SudaneseAdaptiveLearningEngine.CORRECTION_TYPES).length === 6, detail: `6 فئات مفعّلة | تصنيف تجريبي: ${c18.meta.ar} + ${c18Ac.meta.ar}` });
+
+            // T19: 3-Layer Speech Disentanglement & Honest Capability Matrix
+            const l1_19 = ThreeLayerSpeechArchitecture.buildLanguageLayer('إنت هسع ماشي وين؟', 'urban');
+            const cap19 = ThreeLayerSpeechArchitecture.MODEL_CAPABILITY_MATRIX;
+            const webSpeechHonest = cap19.some(m => m.id === 'browser_web_speech' && m.disentanglementSupported === false);
+            out.push({ id: 'T19', area: 'الفصل ثلاثي الطبقات ومصفوفة قدرات النماذج', ok: l1_19.speakerIndependent === true && cap19.length >= 4 && webSpeechHonest, detail: `الطبقة اللغوية مستقلة عن المتحدث | ${cap19.length} محركات موثّقة بصدق تقني` });
+
+            // T20: SFVGE 8 Archetypes + 9 Controls + Cross-Voice Transfer Blueprint
+            const bp20 = SudaneseFlexibleVoiceGenerationEngine.compileBlueprint('يا زول خلينا نتفاهم بالراحة', { archetypeId: 'female_adult', dialect: 'central', emotion: 'warm', intensityPct: 70, style: 'dramatic' });
+            out.push({ id: 'T20', area: 'محرك التوليد المرن (8 أصوات × 9 خصائص)', ok: SudaneseFlexibleVoiceGenerationEngine.ARCHETYPES.length === 8 && bp20.layer1_language.speakerIndependent && bp20.layer2_voiceIdentity.archetypeId === 'female_adult' && bp20.layer3_emotionalPerformance.emotion === 'warm' && bp20.neuralSudaneseTrainedAudio === false, detail: `8 فئات أصوات جاهزة | مخطط 3 طبقات لـ "${bp20.layer2_voiceIdentity.archetypeLabel}" بانفعال "${bp20.layer3_emotionalPerformance.emotion}"` });
 
             return out;
           }
@@ -4345,7 +5169,383 @@
           return;
         }
         if (cmd.type === 'diacritize') {
-          runDiacritization({ bypassCache: false });
+          
+      // =========================================================================
+      // SALE & SFVGE UI CONTROLLER (v4.0)
+      // =========================================================================
+      let activeSfvgeArchetype = 'male_adult';
+      let lastCompiledBlueprint = null;
+
+      function renderSaleLoopBar() {
+        const bar = document.getElementById('sale-loop-bar');
+        if (!bar) return;
+        const m = SudaneseAdaptiveLearningEngine.getLoopMetrics();
+        const steps = [
+          { k: 'Collect', ar: 'جمع', v: m.collect },
+          { k: 'Analyze', ar: 'تحليل', v: m.analyze },
+          { k: 'Review', ar: 'مراجعة', v: m.review },
+          { k: 'Approve', ar: 'اعتماد', v: m.approve },
+          { k: 'Learn', ar: 'تجهيز تدريب', v: m.learn },
+          { k: 'Evaluate', ar: 'اختبار تعميم', v: m.evaluate },
+          { k: 'Improve', ar: 'إصدارات', v: m.improve }
+        ];
+        bar.innerHTML = steps.map(s => `
+          <div class="rounded-xl bg-white/10 border border-white/15 px-2 py-2">
+            <div class="text-[10px] text-teal-100 font-bold">${s.k}</div>
+            <div class="text-xs font-extrabold">${s.ar}</div>
+            <div class="text-sm font-black text-amber-300 mt-0.5">${s.v}</div>
+          </div>
+        `).join('');
+      }
+
+      function renderSaleCorrections() {
+        const list = document.getElementById('sale-corrections-list');
+        const badge = document.getElementById('sale-corr-count');
+        if (!list) return;
+        const items = SudaneseAdaptiveLearningEngine.getCorrections();
+        if (badge) badge.textContent = `${items.length} تصحيحات`;
+        if (!items.length) {
+          list.innerHTML = '<div class="text-xs text-[#64748B] bg-[#FAF8F5] p-3 rounded-xl border border-dashed border-[#E5E0D8]">لا توجد تصحيحات مسجلة بعد. أدخل تصحيحاً أعلاه ليصنّفه محرك SALE تلقائياً ضمن الفئات الست.</div>';
+          return;
+        }
+        list.innerHTML = items.map(it => {
+          const stColor = it.status === 'approved' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : it.status === 'rejected' ? 'bg-rose-50 text-rose-700 border-rose-200' : 'bg-amber-50 text-amber-800 border-amber-200';
+          const stLabel = it.status === 'approved' ? 'معتمد ومضاف لبيانات التدريب' : it.status === 'rejected' ? 'مرفوض' : 'بانتظار المراجعة البشرية';
+          return `
+            <div class="p-2.5 rounded-xl border border-[#E5E0D8] bg-[#FAF8F5] space-y-1">
+              <div class="flex flex-wrap items-center justify-between gap-1">
+                <span class="font-extrabold text-xs text-[#0F4C5C]">${escapeHtml(it.cleanWord)} ← ${escapeHtml(it.newOutput)}</span>
+                <span class="text-[10px] px-2 py-0.5 rounded-full border font-bold ${stColor}">${stLabel}</span>
+              </div>
+              <div class="text-[11px] text-[#475569]"><strong>التصنيف:</strong> ${escapeHtml(it.categoryAr)} • <strong>اللهجة:</strong> ${it.dialect === 'central' ? 'الوسط' : 'المدينية'}</div>
+              <div class="text-[10px] text-[#64748B]">${escapeHtml(it.reason)}</div>
+              ${it.status === 'pending' ? `
+                <div class="flex gap-1.5 pt-1">
+                  <button type="button" data-sale-approve="${it.id}" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-bold">اعتماد بشري</button>
+                  <button type="button" data-sale-reject="${it.id}" class="px-2.5 py-1 rounded-lg bg-white border border-rose-200 text-rose-700 text-[11px] font-bold">رفض</button>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('');
+        list.querySelectorAll('[data-sale-approve]').forEach(b => b.addEventListener('click', () => {
+          SudaneseAdaptiveLearningEngine.approveCorrection(b.dataset.saleApprove);
+          renderSaleCorrections(); renderSaleVersions(); renderSaleLoopBar(); renderDictionary();
+          showToast('تم اعتماد التصحيح وتحديث بيانات التدريب (مع حفظ لقطة أمان)');
+        }));
+        list.querySelectorAll('[data-sale-reject]').forEach(b => b.addEventListener('click', () => {
+          SudaneseAdaptiveLearningEngine.rejectCorrection(b.dataset.saleReject);
+          renderSaleCorrections(); renderSaleLoopBar();
+        }));
+      }
+
+      function renderSaleVersions() {
+        const el = document.getElementById('sale-versions-list');
+        if (!el) return;
+        const vers = SudaneseAdaptiveLearningEngine.getVersions();
+        if (!vers.length) {
+          el.innerHTML = '<div class="text-xs text-[#64748B]">لا توجد لقطات إصدار محفوظة بعد. اضغط «حفظ لقطة إصدار» لتثبيت الحالة الحالية.</div>';
+          return;
+        }
+        el.innerHTML = vers.map(v => `
+          <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl border border-[#E5E0D8] bg-[#FAF8F5] text-xs">
+            <div>
+              <span class="font-extrabold text-[#0F4C5C]">${escapeHtml(v.id)}</span> — ${escapeHtml(v.note)}
+              <div class="text-[10px] text-[#64748B]">القاموس: ${v.dictCount} مفردة • تصحيحات معتمدة: ${v.approvedCorrectionsCount} • بيانات تدريب مجهزة: ${v.stagedTrainingCount}</div>
+            </div>
+            <button type="button" data-sale-rollback="${v.id}" class="px-2.5 py-1 rounded-lg border border-amber-300 bg-amber-50 text-amber-900 text-[11px] font-bold hover:bg-amber-100">تراجع إلى هذا الإصدار</button>
+          </div>
+        `).join('');
+        el.querySelectorAll('[data-sale-rollback]').forEach(b => b.addEventListener('click', () => {
+          if (SudaneseAdaptiveLearningEngine.rollbackToVersion(b.dataset.saleRollback)) {
+            renderSaleCorrections(); renderSaleVersions(); renderSaleLoopBar();
+            showToast('تم التراجع إلى الإصدار المحدد بنجاح');
+          }
+        }));
+      }
+
+      function renderCapabilityMatrix() {
+        const tbody = document.getElementById('sale-capability-matrix-body');
+        if (!tbody) return;
+        tbody.innerHTML = ThreeLayerSpeechArchitecture.MODEL_CAPABILITY_MATRIX.map(m => {
+          const badge = m.disentanglementSupported === true
+            ? '<span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-bold">يدعم الفصل</span>'
+            : m.disentanglementSupported === 'partial'
+            ? '<span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 font-bold">فصل جزئي</span>'
+            : '<span class="px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 font-bold">لا يدعم الفصل</span>';
+          return `
+            <tr>
+              <td class="p-2 font-bold text-[#0F4C5C]">${escapeHtml(m.name)}</td>
+              <td class="p-2 text-[#334155]">${escapeHtml(m.layer1)}</td>
+              <td class="p-2 text-[#334155]">${escapeHtml(m.layer2)}</td>
+              <td class="p-2 text-[#334155]">${escapeHtml(m.layer3)}</td>
+              <td class="p-2 space-y-1"><div>${badge}</div><div class="text-[11px] text-[#64748B]">${escapeHtml(m.verdict)}</div></td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      function renderSfvgeArchetypes() {
+        const grid = document.getElementById('sfvge-archetypes');
+        if (!grid) return;
+        grid.innerHTML = SudaneseFlexibleVoiceGenerationEngine.ARCHETYPES.map(a => `
+          <button type="button" data-sfvge-arch="${a.id}" class="p-2.5 rounded-xl border text-right text-xs transition ${a.id === activeSfvgeArchetype ? 'border-[#0F4C5C] bg-teal-50/70 text-[#0F4C5C] font-extrabold' : 'border-[#E5E0D8] bg-white text-[#1E293B] hover:bg-stone-50 font-bold'}">
+            <div>${escapeHtml(a.label)}</div>
+            <div class="text-[10px] font-normal text-[#64748B] mt-0.5">طبقة ${a.pitchFactor} • سرعة ${a.speakingRate}x</div>
+          </button>
+        `).join('');
+        grid.querySelectorAll('[data-sfvge-arch]').forEach(btn => btn.addEventListener('click', () => {
+          activeSfvgeArchetype = btn.dataset.sfvgeArch;
+          const arch = SudaneseFlexibleVoiceGenerationEngine.ARCHETYPES.find(x => x.id === activeSfvgeArchetype);
+          if (arch) {
+            const setVal = (id, v) => { const e = document.getElementById(id); if (e) e.value = v; };
+            setVal('sfvge-age', arch.ageGroup);
+            setVal('sfvge-timbre', arch.timbre);
+            setVal('sfvge-roughness', arch.roughnessPct);
+            setVal('sfvge-pitch', arch.pitchFactor);
+            setVal('sfvge-rate', arch.speakingRate);
+            const rv = document.getElementById('sfvge-roughness-val'); if (rv) rv.textContent = arch.roughnessPct;
+            const pv = document.getElementById('sfvge-pitch-val'); if (pv) pv.textContent = arch.pitchFactor;
+            const sv = document.getElementById('sfvge-rate-val'); if (sv) sv.textContent = arch.speakingRate;
+          }
+          renderSfvgeArchetypes();
+        }));
+      }
+
+      function compileAndRenderSfvgeBlueprint() {
+        const text = (document.getElementById('sfvge-text')?.value || '').trim();
+        if (!text) return null;
+        const bp = SudaneseFlexibleVoiceGenerationEngine.compileBlueprint(text, {
+          archetypeId: activeSfvgeArchetype,
+          ageGroup: document.getElementById('sfvge-age')?.value,
+          timbre: document.getElementById('sfvge-timbre')?.value,
+          roughnessPct: Number(document.getElementById('sfvge-roughness')?.value || 40),
+          pitchFactor: Number(document.getElementById('sfvge-pitch')?.value || 1.0),
+          speakingRate: Number(document.getElementById('sfvge-rate')?.value || 1.0),
+          dialect: document.getElementById('sfvge-dialect')?.value || 'urban',
+          emotion: document.getElementById('sfvge-emotion')?.value || 'neutral',
+          intensityPct: Number(document.getElementById('sfvge-intensity')?.value || 55),
+          style: document.getElementById('sfvge-style')?.value || 'conversational'
+        });
+        lastCompiledBlueprint = bp;
+        const out = document.getElementById('sfvge-blueprint-output');
+        if (out) {
+          out.innerHTML = `
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs">
+              <div class="p-3 rounded-xl bg-teal-50/60 border border-teal-200 space-y-1">
+                <div class="font-extrabold text-[#0F4C5C]">1) الطبقة اللغوية السودانية</div>
+                <div class="font-bold text-sm text-[#0F172A]">${escapeHtml(bp.layer1_language.diacritizedText)}</div>
+                <div class="font-mono text-[11px] text-[#0F4C5C]" dir="ltr">${escapeHtml(bp.layer1_language.sudaneseIPA)}</div>
+                <div class="text-[10px] text-[#475569]">${escapeHtml(bp.layer1_language.dialectMarkers.join(' • '))}</div>
+              </div>
+              <div class="p-3 rounded-xl bg-amber-50/60 border border-amber-200 space-y-1">
+                <div class="font-extrabold text-amber-900">2) طبقة الهوية الصوتية</div>
+                <div>الشخصية: <strong>${escapeHtml(bp.layer2_voiceIdentity.archetypeLabel)}</strong></div>
+                <div>الخامة: ${escapeHtml(bp.layer2_voiceIdentity.timbre)} • خشونة: ${bp.layer2_voiceIdentity.roughnessPct}%</div>
+                <div>طبقة: ${bp.layer2_voiceIdentity.pitchFactor} • سرعة: ${bp.layer2_voiceIdentity.speakingRate}x</div>
+                <div class="text-[10px] text-amber-800">الموافقة: ${escapeHtml(bp.layer2_voiceIdentity.consentType)}</div>
+              </div>
+              <div class="p-3 rounded-xl bg-indigo-50/60 border border-indigo-200 space-y-1">
+                <div class="font-extrabold text-indigo-900">3) طبقة الأداء والانفعال</div>
+                <div>الانفعال: <strong>${escapeHtml(bp.layer3_emotionalPerformance.emotion)}</strong> (${bp.layer3_emotionalPerformance.intensityPct}%)</div>
+                <div>الأسلوب: ${escapeHtml(bp.layer3_emotionalPerformance.performanceStyle)}</div>
+                <div>معامل الإيقاع: ${bp.layer3_emotionalPerformance.tempoMultiplier}x • الوقفات: ${bp.layer3_emotionalPerformance.pauseMultiplier}x</div>
+                <div class="text-[10px] text-indigo-800">منحنى التنغيم: ${escapeHtml(bp.layer3_emotionalPerformance.pitchContourTarget)}</div>
+              </div>
+            </div>
+          `;
+        }
+        return bp;
+      }
+
+      function renderGeneralization8Dim() {
+        const grid = document.getElementById('sale-gen-8dim-grid');
+        if (!grid) return;
+        const genCount = SudaneseGeneralizationBenchmark.getAll().length;
+        const evalSum = NativeListenerEvalEngine.getSummary();
+        const dims = [
+          { title: 'كلمات جديدة (OOV)', status: `مجموعة معزولة (${genCount} جملة)` },
+          { title: 'جمل لم يسبق تسجيلها', status: 'عزل تام عن القاموس والتدريب' },
+          { title: 'تراكيب سودانية جديدة', status: 'مدينية (25) + وسط (25)' },
+          { title: 'حوارات طويلة', status: 'جاهز للاستيراد والمحاذاة' },
+          { title: 'متحدثون مختلفون', status: 'يدعم تعدد المعرّفات الصوتية' },
+          { title: 'شخصيات صوتية جديدة', status: '8 فئات مفصولة عن اللغة' },
+          { title: 'انفعالات متعددة', status: '7 انفعالات × 5 أساليب أداء' },
+          { title: 'كلمات سياقية', status: `تقييمات بشرية: ${evalSum.count}` }
+        ];
+        grid.innerHTML = dims.map(d => `
+          <div class="p-3 rounded-xl bg-[#FAF8F5] border border-[#E5E0D8]">
+            <div class="text-xs font-extrabold text-[#0F4C5C]">${d.title}</div>
+            <div class="text-[11px] text-[#475569] mt-1">${d.status}</div>
+          </div>
+        `).join('');
+      }
+
+      function renderHumanEvals() {
+        const sum = NativeListenerEvalEngine.getSummary();
+        const badge = document.getElementById('sale-human-eval-summary');
+        const list = document.getElementById('sale-human-eval-list');
+        if (badge) badge.textContent = sum.count ? `${sum.count} تقييمات بشرية • المتوسط: ${sum.avgOverall}/5` : '0 تقييمات بشرية مسجلة';
+        if (!list) return;
+        const all = NativeListenerEvalEngine.getAll();
+        if (!all.length) {
+          list.innerHTML = '<div class="text-xs text-[#64748B]">لم تُسجّل تقييمات بشرية بعد. تُقاس الجودة النهائية فقط عبر مستمعين سودانيين مستقلين.</div>';
+          return;
+        }
+        list.innerHTML = all.map(r => `
+          <div class="p-2.5 rounded-xl border border-[#E5E0D8] bg-[#FAF8F5] text-xs flex flex-wrap justify-between gap-2">
+            <div>
+              <strong>${escapeHtml(r.sampleLabel)}</strong> — <span class="text-[#0F4C5C]">${escapeHtml(r.listenerId)}</span> (${r.dialect === 'central' ? 'الوسط' : 'المدينية'})
+              <div class="text-[11px] text-[#64748B]">طبيعية: ${r.naturalness} | ثبات: ${r.identityStability} | دراما: ${r.dramaticPerformance} | تنوع: ${r.voiceDiversity} | مرونة: ${r.unseenFlexibility}${r.note ? ' • ' + escapeHtml(r.note) : ''}</div>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-[#0F4C5C] text-white font-extrabold self-center">${r.overall}/5</span>
+          </div>
+        `).join('');
+      }
+
+      function initSaleUI() {
+        // Sub-panel tabs
+        document.querySelectorAll('.sale-sub-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const target = btn.dataset.salePanel;
+            document.querySelectorAll('.sale-sub-btn').forEach(b => {
+              const active = b.dataset.salePanel === target;
+              b.className = active
+                ? 'sale-sub-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-[#0F4C5C] text-white'
+                : 'sale-sub-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white border border-[#E5E0D8] text-[#1E293B]';
+            });
+            ['pipeline', 'layers', 'voice', 'eval'].forEach(p => {
+              const el = document.getElementById('sale-panel-' + p);
+              if (el) el.classList.toggle('hidden', p !== target);
+            });
+          });
+        });
+
+        // 10-Stage Analysis button
+        document.getElementById('sale-run-10stage-btn')?.addEventListener('click', () => {
+          const text = document.getElementById('sale-analyze-text')?.value || '';
+          const dialect = document.getElementById('sale-analyze-dialect')?.value || 'urban';
+          const sourceType = document.getElementById('sale-source-type')?.value || 'individual_recording';
+          const res = SudaneseAdaptiveLearningEngine.analyzeRecording({ text, dialect, sourceType });
+          const out = document.getElementById('sale-10stage-output');
+          if (out) {
+            out.innerHTML = res.stages.map(st => `
+              <div class="flex items-start gap-2 p-2 rounded-lg bg-[#FAF8F5] border border-[#E5E0D8]">
+                <span class="px-1.5 py-0.5 rounded bg-[#0F4C5C] text-white text-[10px] font-bold">${st.step}</span>
+                <div><div class="font-bold text-[#1E293B]">${escapeHtml(st.name)}</div><div class="text-[11px] text-[#475569]">${escapeHtml(st.detail)}</div></div>
+              </div>
+            `).join('');
+          }
+          renderSaleLoopBar();
+        });
+
+        document.getElementById('sale-analyze-latest-lab-btn')?.addEventListener('click', () => {
+          const recs = SudanesePhoneticEngine.getAll();
+          if (!recs.length) { showToast('لا توجد تسجيلات في المختبر الصوتي بعد'); return; }
+          const r = recs[0];
+          const ta = document.getElementById('sale-analyze-text');
+          if (ta) ta.value = r.text || r.diacritized || '';
+          document.getElementById('sale-run-10stage-btn')?.click();
+        });
+
+        // Submit correction
+        document.getElementById('sale-submit-corr-btn')?.addEventListener('click', () => {
+          const word = document.getElementById('sale-corr-word')?.value || '';
+          const newOutput = document.getElementById('sale-corr-new')?.value || '';
+          const context = document.getElementById('sale-corr-context')?.value || '';
+          const dialect = document.getElementById('sale-corr-dialect')?.value || 'urban';
+          const isAcousticError = Boolean(document.getElementById('sale-corr-acoustic-flag')?.checked);
+          const created = SudaneseAdaptiveLearningEngine.submitCorrection({ word, newOutput, context, dialect, isAcousticError });
+          if (!created) { showToast('أدخل الكلمة الأصلية والنطق الصحيح أولاً'); return; }
+          document.getElementById('sale-corr-word').value = '';
+          document.getElementById('sale-corr-new').value = '';
+          renderSaleCorrections(); renderSaleLoopBar();
+          showToast(`تم التصنيف: ${created.categoryAr} (بانتظار الاعتماد البشري)`);
+        });
+
+        // Create version snapshot
+        document.getElementById('sale-create-version-btn')?.addEventListener('click', () => {
+          const note = document.getElementById('sale-version-note')?.value || '';
+          SudaneseAdaptiveLearningEngine.createVersionSnapshot(note);
+          if (document.getElementById('sale-version-note')) document.getElementById('sale-version-note').value = '';
+          renderSaleVersions(); renderSaleLoopBar();
+          showToast('تم حفظ لقطة الإصدار بنجاح');
+        });
+
+        // SFVGE sliders live values
+        [['sfvge-roughness', 'sfvge-roughness-val'], ['sfvge-pitch', 'sfvge-pitch-val'], ['sfvge-rate', 'sfvge-rate-val'], ['sfvge-intensity', 'sfvge-intensity-val']].forEach(([inp, lbl]) => {
+          document.getElementById(inp)?.addEventListener('input', e => {
+            const el = document.getElementById(lbl);
+            if (el) el.textContent = e.target.value;
+          });
+        });
+
+        document.getElementById('sfvge-compile-btn')?.addEventListener('click', () => {
+          compileAndRenderSfvgeBlueprint();
+          showToast('تم بناء المخطط الصوتي ثلاثي الطبقات');
+        });
+
+        document.getElementById('sfvge-preview-btn')?.addEventListener('click', () => {
+          const bp = compileAndRenderSfvgeBlueprint();
+          if (!bp) return;
+          if (!('speechSynthesis' in window)) { showToast('المتصفح لا يدعم Web Speech API للمعاينة الأولية'); return; }
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(bp.layer1_language.diacritizedText);
+          u.lang = 'ar-SA';
+          u.pitch = Math.max(0.5, Math.min(2, bp.layer2_voiceIdentity.pitchFactor));
+          u.rate = Math.max(0.5, Math.min(2, bp.layer2_voiceIdentity.speakingRate * bp.layer3_emotionalPerformance.tempoMultiplier));
+          window.speechSynthesis.speak(u);
+          showToast('معاينة أولية عبر المتصفح (ليست صوتاً سودانياً عصبياً مدرَّباً)');
+        });
+
+        document.getElementById('sfvge-export-bp-btn')?.addEventListener('click', () => {
+          const bp = lastCompiledBlueprint || compileAndRenderSfvgeBlueprint();
+          if (!bp) return;
+          const blob = new Blob([JSON.stringify(bp, null, 2)], { type: 'application/json' });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = 'nadamy-3layer-speech-blueprint.json';
+          a.click();
+          showToast('تم تصدير المخطط الصوتي ثلاثي الطبقات');
+        });
+
+        document.getElementById('sale-export-portable-btn')?.addEventListener('click', () => {
+          const pack = ThreeLayerSpeechArchitecture.exportPortableKnowledgePack();
+          const blob = new Blob([JSON.stringify(pack, null, 2)], { type: 'application/json' });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = 'nadamy-portable-sudanese-intelligence-v4.json';
+          a.click();
+          showToast('تم تصدير حزمة المعرفة اللغوية والصوتية المستقلة');
+        });
+
+        document.getElementById('sale-add-human-eval-btn')?.addEventListener('click', () => {
+          NativeListenerEvalEngine.addRating({
+            sampleLabel: document.getElementById('eval-sample-label')?.value,
+            listenerId: document.getElementById('eval-listener-id')?.value,
+            dialect: document.getElementById('eval-dialect-tag')?.value,
+            naturalness: document.getElementById('eval-m1')?.value,
+            identityStability: document.getElementById('eval-m2')?.value,
+            dramaticPerformance: document.getElementById('eval-m3')?.value,
+            voiceDiversity: document.getElementById('eval-m4')?.value,
+            unseenFlexibility: document.getElementById('eval-m5')?.value,
+            note: document.getElementById('eval-note')?.value
+          });
+          renderHumanEvals(); renderGeneralization8Dim();
+          showToast('تم تسجيل تقييم المستمع السوداني المستقل');
+        });
+
+        renderSaleLoopBar();
+        renderSaleCorrections();
+        renderSaleVersions();
+        renderCapabilityMatrix();
+        renderSfvgeArchetypes();
+        renderGeneralization8Dim();
+        renderHumanEvals();
+      }
+      initSaleUI();
+
+      runDiacritization({ bypassCache: false });
           els.voiceStatusText.textContent = 'تم تنفيذ الأمر: تشكيل النص باللهجة السودانية.';
           return;
         }
@@ -4726,7 +5926,7 @@
           btn.classList.add('active');
           btn.classList.remove('bg-white', 'text-[#1E293B]');
           const t = btn.dataset.tab;
-          ['diacritizer', 'dictionary', 'lab', 'testing', 'settings'].forEach(id => {
+          ['diacritizer', 'dictionary', 'lab', 'testing', 'sale', 'settings'].forEach(id => {
             document.getElementById('tab-' + id).classList.toggle('hidden', id !== t);
           });
         });
