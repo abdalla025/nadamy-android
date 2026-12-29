@@ -1291,6 +1291,29 @@
         </div>
         <textarea id="studio-input-text" rows="3" class="w-full rounded-xl border border-[#E5E0D8] p-3 text-sm bg-[#FAF8F5] leading-relaxed" placeholder="اكتب النص هنا أو اجلبه من تبويب التشكيل السوداني...">مَرحَبْ بيكُمْ في نَضمي، اللّيلة بِنْجَرِّبْ مَعاكُمْ الصّوتْ باللّهجة السّودانيّة السّمْحة والواضْحة.</textarea>
 
+        <!-- Auto Emotion Tags Switch + Quick Tag Chips (from Sawt Al-Arab) -->
+        <div class="rounded-xl border border-[#E5E0D8] bg-[#FAF8F5] p-3 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+              <div class="relative">
+                <input type="checkbox" id="studio-auto-tags-toggle" class="sr-only peer">
+                <div class="w-10 h-5 bg-stone-300 rounded-full peer-checked:bg-[#D97706] transition"></div>
+                <div class="absolute top-0.5 right-0.5 w-4 h-4 bg-white rounded-full shadow transition peer-checked:-translate-x-5"></div>
+              </div>
+              <div>
+                <div class="text-xs font-extrabold text-[#0F4C5C]">تاغات المشاعر والانفعالات التلقائية ✨</div>
+                <div class="text-[10px] text-[#64748B]">عند تفعيل الزر يتم توزيع التاغات تلقائياً على النص (وعند إيقافه تُزال تلقائياً)</div>
+              </div>
+            </label>
+            <div class="flex items-center gap-1.5">
+              <span id="studio-tags-status" class="text-[10px] font-bold text-[#64748B]"></span>
+              <button type="button" id="studio-refresh-tags-btn" class="hidden px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 text-[11px] font-bold hover:bg-amber-200">إعادة التوزيع</button>
+              <button type="button" id="studio-strip-tags-btn" class="px-2.5 py-1 rounded-lg bg-white border border-[#E5E0D8] text-[#475569] text-[11px] font-bold hover:bg-stone-100">مسح التاغات</button>
+            </div>
+          </div>
+          <div id="studio-tags-chips" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
         <!-- Dialect + Tone selectors -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <div>
@@ -1341,6 +1364,53 @@
           <h3 class="text-sm font-extrabold text-[#0F4C5C]">مؤثرات الصوت الستيريو وضبط خامة الصوت</h3>
           <button type="button" id="studio-fx-reset-btn" class="text-[11px] font-bold text-[#64748B] hover:text-[#0F4C5C]">إعادة الضبط</button>
         </div>
+        <!-- Space, Character & Background Ambience Presets -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 bg-[#FAF8F5] p-3 rounded-xl border border-[#E5E0D8] text-xs">
+          <div>
+            <label for="fx-space" class="block text-[11px] font-bold text-[#475569] mb-1">المكان الصوتي (Space)</label>
+            <select id="fx-space" class="w-full rounded-lg border border-[#E5E0D8] px-2.5 py-1.5 text-xs bg-white">
+              <option value="pro_studio" selected>استوديو احترافي</option>
+              <option value="none">بدون (جاف)</option>
+              <option value="warm_podcast">غرفة بودكاست دافئة</option>
+              <option value="closed_room">غرفة مغلقة</option>
+              <option value="large_hall">قاعة كبيرة</option>
+              <option value="mosque_cathedral">مسجد / صدى واسع</option>
+              <option value="inside_car">داخل سيارة</option>
+              <option value="open_air">هواء طلق</option>
+              <option value="cinema_theater">سينما / مسرح</option>
+              <option value="cave">كهف عميق</option>
+            </select>
+          </div>
+          <div>
+            <label for="fx-character" class="block text-[11px] font-bold text-[#475569] mb-1">طابع الصوت (Character)</label>
+            <select id="fx-character" class="w-full rounded-lg border border-[#E5E0D8] px-2.5 py-1.5 text-xs bg-white">
+              <option value="none" selected>طبيعي نقي</option>
+              <option value="broadcast_mic">مايكروفون إذاعي</option>
+              <option value="cinematic_narrator">راوٍ سينمائي</option>
+              <option value="phone">مكالمة هاتفية</option>
+              <option value="old_radio">راديو قديم</option>
+              <option value="walkie_talkie">لاسلكي</option>
+              <option value="megaphone">مكبر صوت</option>
+              <option value="inner_voice">صوت داخلي / تأملي</option>
+            </select>
+          </div>
+          <div>
+            <label for="fx-ambience" class="block text-[11px] font-bold text-[#475569] mb-1">صوت الخلفية (Ambience)</label>
+            <select id="fx-ambience" class="w-full rounded-lg border border-[#E5E0D8] px-2.5 py-1.5 text-xs bg-white">
+              <option value="none" selected>بدون خلفية</option>
+              <option value="rain">مطر لطيف 🌧️</option>
+              <option value="street">شارع وحركة مدينة 🚗</option>
+              <option value="studio_air">أجواء استوديو دافئة 🎙️</option>
+              <option value="cafe">مقهى وجلسة هادئة ☕</option>
+              <option value="night_wind">ليل ونسيم هادئ 🌙</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-[#475569] mb-1">مستوى الخلفية: <span id="fx-ambience-val">20%</span></label>
+            <input id="fx-ambience-vol" type="range" min="0" max="55" step="5" value="20" class="w-full accent-[#0F4C5C] mt-1">
+          </div>
+        </div>
+
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 bg-[#FAF8F5] p-3 rounded-xl border border-[#E5E0D8] text-xs">
           <div>
             <label class="block text-[11px] font-bold text-[#475569] mb-1">طبقة الصوت (Pitch): <span id="fx-pitch-val" dir="ltr">+4.8 st</span></label>
@@ -3952,7 +4022,7 @@
       // =========================================================================
       const SudaneseGeneralizationBenchmark = (() => {
         const VERSION = 'Sudanese Generalization Benchmark v1.0';
-        const ENGINE_VERSION = 'Nadamy-v5.0-Studio';
+        const ENGINE_VERSION = 'Nadamy-v5.2.1-Studio';
 
         // 50 brand-new natural unseen Sudanese sentences (25 Urban + 25 Central)
         // Strictly starts as Pending with empty reference ('') — NEVER pre-filled with engine output!
@@ -4686,7 +4756,7 @@
           return {
             schema: 'nadmi-portable-sudanese-speech-intelligence-v1',
             exportedAt: new Date().toISOString(),
-            engineVersion: 'Nadamy-v5.0-Studio',
+            engineVersion: 'Nadamy-v5.2.1-Studio',
             activeDialects: ['urban', 'central'],
             trainingStatusHonestyNote: 'Contains curated Sudanese linguistic assets, rules, and approved training data; neural acoustic weights are decoupled and portable.',
             assets: {
@@ -7308,6 +7378,100 @@
         const MODEL_STORAGE = 'nadamy_gemini_tts_model_v1';
         const LIB_STORAGE = 'nadamy_studio_library_v1';
 
+                const AUDIO_TAGS = [
+          { tag: '[laughs]', ar: 'ضحك' },
+          { tag: '[laughs harder]', ar: 'ضحك قوي' },
+          { tag: '[chuckles]', ar: 'ضحكة خفيفة' },
+          { tag: '[giggles]', ar: 'قهقهة طفولية' },
+          { tag: '[whispers]', ar: 'همس' },
+          { tag: '[shouts]', ar: 'صراخ' },
+          { tag: '[excited]', ar: 'متحمس' },
+          { tag: '[surprised]', ar: 'مندهش' },
+          { tag: '[gasps]', ar: 'شهقة' },
+          { tag: '[sighs]', ar: 'تنهيدة' },
+          { tag: '[exhales]', ar: 'زفير' },
+          { tag: '[sobbing]', ar: 'نشيج' },
+          { tag: '[crying]', ar: 'بكاء' },
+          { tag: '[weeping]', ar: 'نحيب' },
+          { tag: '[wailing]', ar: 'بكاء ونحيب شديد' },
+          { tag: '[sad]', ar: 'حزين' },
+          { tag: '[angry]', ar: 'غاضب' },
+          { tag: '[sarcastic]', ar: 'ساخر' },
+          { tag: '[curious]', ar: 'فضولي' },
+          { tag: '[mischievously]', ar: 'بشقاوة' },
+          { tag: '[nervous]', ar: 'متوتر' },
+          { tag: '[happy]', ar: 'سعيد' },
+          { tag: '[calm]', ar: 'هادئ' },
+          { tag: '[serious]', ar: 'جاد' },
+          { tag: '[dramatic pause]', ar: 'وقفة درامية' },
+          { tag: '[pause]', ar: 'وقفة' },
+          { tag: '[clears throat]', ar: 'نحنحة' }
+        ];
+
+        function stripAudioTags(input) {
+          return String(input || '')
+            .replace(/\[[^\]]*\]/g, '')
+            .replace(/[ \t]{2,}/g, ' ')
+            .replace(/^[ \t]+|[ \t]+$/gm, '')
+            .replace(/\s+([،.!?؟])/g, '$1')
+            .trim();
+        }
+
+        function autoEnhanceTagsLocal(rawText, isChild) {
+          const clean = stripAudioTags(rawText);
+          if (!clean) return '';
+          // Split into clauses while keeping punctuation
+          const parts = clean.split(/(?<=[.!؟?،\n])\s+/).filter(Boolean);
+          const out = parts.map((seg, idx) => {
+            const s = seg.trim();
+            if (!s) return s;
+            if (/هاها|ضحك|نكتة|ظريف|مضحك/.test(s)) return (isChild ? '[giggles] ' : '[chuckles] ') + s;
+            if (/سر|بصوت واطي|بيني وبينك|اهمس|خايف/.test(s)) return '[whispers] ' + s;
+            if (/يا سلام|ممتاز|روعة|رهيب|مبروك|فرح|سعيد|سمح|مرحب/.test(s)) return (isChild ? '[happy] ' : '[excited] ') + s;
+            if (/نحيب|ولولة|يا ويلي|واي|مات|فقدت|وداع|انهار/.test(s)) return '[wailing] ' + s;
+            if (/بكاء|أبكي|يبكي|تبكي|دموع|بكي|عيّط|يعيط/.test(s)) return '[crying] ' + s;
+            if (/آسف|حزين|معلش|تعبان|فراق|صعب|خسارة/.test(s)) return '[sighs] ' + s;
+            if (/غضب|زعلان|كفاية|مستحيل|لا يمكن|عيب/.test(s)) return '[angry] ' + s;
+            if (/يا ساتر|معقول|والله\؟|شنو\؟|كيف\؟|وين\؟|ليه\؟/.test(s) || /[؟?]$/.test(s)) return '[curious] ' + s;
+            if (/انتبه|أسرع|الحق|بسرعة|!$/.test(s)) return '[surprised] ' + s;
+            if (/\.\.\.|…/.test(s)) return '[dramatic pause] ' + s;
+            if (idx === 0) return (isChild ? '[happy] ' : '[calm] ') + s;
+            if (idx > 0 && parts.length >= 3 && idx === parts.length - 1) return '[pause] ' + s;
+            return s;
+          });
+          return out.join(' ');
+        }
+
+        async function autoEnhanceTagsSmart(rawText, isChild) {
+          const clean = stripAudioTags(rawText);
+          if (!clean) return { taggedText: '', mode: 'empty' };
+          const apiKey = getApiKey();
+          if (apiKey) {
+            const tagList = AUDIO_TAGS.map(t => t.tag).join(', ');
+            const sys = `You are an expressive voice-direction annotator for Arabic voiceover scripts. Insert expressive English audio tags in square brackets directly BEFORE phrases using ONLY: ${tagList}. Rules: 1) NEVER change, translate, or remove any Arabic words or diacritics (tashkeel). 2) Return the COMPLETE text. 3) Max 1 tag per sentence, placed BEFORE the phrase. 4) Output ONLY the annotated Arabic text.`;
+            for (const m of ['gemini-2.5-flash', 'gemini-2.0-flash']) {
+              try {
+                const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${encodeURIComponent(apiKey)}`, {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({
+                    systemInstruction: { parts: [{ text: sys }] },
+                    contents: [{ role: 'user', parts: [{ text: clean }] }],
+                    generationConfig: { temperature: 0.3 }
+                  })
+                });
+                if (!resp.ok) continue;
+                const d = await resp.json();
+                const txt = d?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+                if (txt && stripAudioTags(txt).length >= clean.length * 0.75) {
+                  return { taggedText: txt, mode: 'gemini' };
+                }
+              } catch (_) {}
+            }
+          }
+          return { taggedText: autoEnhanceTagsLocal(clean, isChild), mode: 'local' };
+        }
+
         const TTS_FALLBACK_MODELS = [
           'gemini-2.5-flash-preview-tts',
           'gemini-3.1-flash-tts-preview',
@@ -7340,27 +7504,27 @@
         ];
 
         const DIALECT_PROMPTS = {
-          sudanese_urban: 'اقرأ النص باللهجة السودانية المدينية الطبيعية (الخرطوم وأم درمان وبحري)، بنطق القاف السودانية المجهورة (g) والجيم السودانية اللينة وإيقاع سوداني أصيل دافئ، دون تصنّع فصيح.',
-          sudanese_central: 'اقرأ النص بلهجة الوسط السوداني الطبيعية (الجزيرة والوسط)، بنطق القاف السودانية المجهورة وإيقاع سوداني وسطي أصيل ودافئ.',
-          msa: 'اقرأ النص بالعربية الفصحى الحديثة السليمة وبمخارج حروف واضحة.',
-          egyptian: 'اقرأ النص باللهجة المصرية القاهرية الطبيعية.',
-          gulf: 'اقرأ النص باللهجة الخليجية الطبيعية الدافئة.',
-          levantine: 'اقرأ النص باللهجة الشامية الطبيعية.'
+          sudanese_urban: 'natural urban Sudanese Arabic accent (Khartoum/Omdurman, voiced g for ق, soft Sudanese ج)',
+          sudanese_central: 'natural central Sudanese Arabic accent (Gezira/Central Sudan, voiced g for ق)',
+          msa: 'clear Modern Standard Arabic',
+          egyptian: 'natural Egyptian Arabic accent',
+          gulf: 'natural Gulf Arabic accent',
+          levantine: 'natural Levantine Arabic accent'
         };
 
         const TONE_PROMPTS = {
-          friendly: 'بنبرة طبيعية ودودة ودافئة.',
-          child_playful: 'بنبرة طفولية مرحة وبريئة وعفوية.',
-          storyteller: 'بأسلوب حكواتي مشوّق وسرد قصصي جذاب مع وقفات طبيعية.',
-          dramatic: 'بأداء تمثيلي درامي مؤثر ومعبّر.',
-          calm_sad: 'بنبرة هادئة وحزينة ومؤثرة.',
-          energetic: 'بنبرة حماسية وإعلانية نشيطة.',
-          news: 'بنبرة إخبارية رصينة وواضحة.'
+          friendly: 'warm and friendly tone',
+          child_playful: 'playful, innocent, cheerful young child tone',
+          storyteller: 'engaging warm storyteller tone',
+          dramatic: 'expressive dramatic tone',
+          calm_sad: 'calm gentle sad tone',
+          energetic: 'energetic enthusiastic tone',
+          news: 'clear professional news anchor tone'
         };
 
         let activeCategory = 'children';
         let activeVoiceId = 'child_girl_reem';
-        let lastRawPcm = null; // { samples: Float32Array, sampleRate: number, meta: object }
+        let lastRawPcm = null;
         let lastWavBlob = null;
         let lastWavBase64 = null;
         let lastFileName = 'nadamy-voice.wav';
@@ -7372,13 +7536,16 @@
         function setPreferredModel(m) { localStorage.setItem(MODEL_STORAGE, m || 'auto'); }
 
         function buildDirectorPrompt(text, voice, dialectId, toneId) {
-          const parts = [
-            DIALECT_PROMPTS[dialectId] || DIALECT_PROMPTS.sudanese_urban,
-            TONE_PROMPTS[toneId] || TONE_PROMPTS.friendly
-          ];
-          if (voice.isChild && voice.childPrompt) parts.push(voice.childPrompt);
-          parts.push('اقرأ النص التالي فقط دون إضافة أي تعليق أو مقدمات:');
-          return parts.join(' ') + '\n\n' + text.trim();
+          const dialectEn = DIALECT_PROMPTS[dialectId] || DIALECT_PROMPTS.sudanese_urban;
+          const toneEn = TONE_PROMPTS[toneId] || TONE_PROMPTS.friendly;
+          const childEn = voice.isChild
+            ? (voice.gender === 'female' ? ', sounding like a young 6 to 9 year old girl' : ', sounding like a young 7 to 9 year old boy')
+            : '';
+          const styleLine = `Speak in a ${dialectEn} with a ${toneEn}${childEn}. Perform any bracketed audio tags ([laughs], [chuckles], [giggles], [whispers], [excited], [sad], [crying], [sobbing], [weeping], [wailing], [sighs], [curious], [dramatic pause], [pause], etc.) as natural vocal expressions, emotions, or pauses right before the phrase they precede, WITHOUT speaking the bracketed tag words aloud. Read ONLY the exact Arabic text provided, with zero introduction or commentary.`;
+          return {
+            systemStyle: styleLine,
+            spokenText: text.trim()
+          };
         }
 
         function base64ToUint8(b64) {
@@ -7446,17 +7613,91 @@
           return buf;
         }
 
+        const SPACE_PRESETS = {
+          none: { decay: 0.25, mix: 0, lowDb: 0, highDb: 0 },
+          pro_studio: { decay: 0.45, mix: 0.12, lowDb: 1.0, highDb: 1.5 },
+          warm_podcast: { decay: 0.52, mix: 0.14, lowDb: 2.2, highDb: 1.0 },
+          closed_room: { decay: 0.65, mix: 0.24, lowDb: 2.0, highDb: -3.5 },
+          large_hall: { decay: 1.45, mix: 0.36, lowDb: 1.0, highDb: -1.0 },
+          mosque_cathedral: { decay: 2.2, mix: 0.45, lowDb: 1.5, highDb: -2.0 },
+          inside_car: { decay: 0.3, mix: 0.16, lowDb: 3.0, highDb: -4.0 },
+          open_air: { decay: 0.35, mix: 0.06, lowDb: -1.5, highDb: 1.0 },
+          cinema_theater: { decay: 1.15, mix: 0.28, lowDb: 2.5, highDb: 0.5 },
+          cave: { decay: 2.5, mix: 0.52, lowDb: 3.0, highDb: -4.5 }
+        };
+
+        function synthesizeAmbienceBed(type, numFrames, sampleRate) {
+          const L = new Float32Array(numFrames);
+          const R = new Float32Array(numFrames);
+          if (!type || type === 'none') return { L, R };
+          let b0L = 0, b1L = 0, b2L = 0, b0R = 0, b1R = 0, b2R = 0;
+          let lpL = 0, lpR = 0;
+          for (let i = 0; i < numFrames; i++) {
+            const t = i / sampleRate;
+            const wL = Math.random() * 2 - 1;
+            const wR = Math.random() * 2 - 1;
+            // Pink-ish noise state
+            b0L = 0.997 * b0L + wL * 0.029; b1L = 0.985 * b1L + wL * 0.032; b2L = 0.950 * b2L + wL * 0.048;
+            b0R = 0.997 * b0R + wR * 0.029; b1R = 0.985 * b1R + wR * 0.032; b2R = 0.950 * b2R + wR * 0.048;
+            const pinkL = b0L + b1L + b2L + wL * 0.018;
+            const pinkR = b0R + b1R + b2R + wR * 0.018;
+
+            if (type === 'rain') {
+              // Steady gentle rain + subtle high droplet sparkle
+              const drop = Math.random() > 0.9985 ? (Math.random() * 0.35) : 0;
+              L[i] = pinkL * 0.65 + wL * 0.14 + drop;
+              R[i] = pinkR * 0.65 + wR * 0.14 + (Math.random() > 0.9985 ? Math.random() * 0.35 : 0);
+            } else if (type === 'street') {
+              // Low traffic rumble + passing car swells
+              lpL = 0.96 * lpL + 0.04 * pinkL;
+              lpR = 0.96 * lpR + 0.04 * pinkR;
+              const swell = 0.6 + 0.4 * Math.sin(t * 0.75) * Math.sin(t * 0.31);
+              L[i] = (lpL * 1.9 + pinkL * 0.22) * swell;
+              R[i] = (lpR * 1.9 + pinkR * 0.22) * (0.65 + 0.35 * Math.cos(t * 0.65));
+            } else if (type === 'studio_air') {
+              // Subtle warm studio room tone
+              lpL = 0.92 * lpL + 0.08 * pinkL;
+              lpR = 0.92 * lpR + 0.08 * pinkR;
+              L[i] = lpL * 0.35;
+              R[i] = lpR * 0.35;
+            } else if (type === 'cafe') {
+              // Warm mid-band crowd murmur modulation
+              lpL = 0.85 * lpL + 0.15 * pinkL;
+              lpR = 0.85 * lpR + 0.15 * pinkR;
+              const modL = 0.55 + 0.45 * Math.sin(t * 3.1 + Math.sin(t * 1.2));
+              const modR = 0.55 + 0.45 * Math.cos(t * 2.7 + Math.cos(t * 0.9));
+              L[i] = lpL * 0.9 * modL;
+              R[i] = lpR * 0.9 * modR;
+            } else if (type === 'night_wind') {
+              // Gentle sweeping wind + soft night cricket shimmer
+              lpL = 0.97 * lpL + 0.03 * pinkL;
+              lpR = 0.97 * lpR + 0.03 * pinkR;
+              const gust = 0.45 + 0.55 * Math.sin(t * 0.45);
+              const cricketEnv = Math.max(0, Math.sin(t * 6.0)) * (Math.sin(t * 0.9) > 0.2 ? 1 : 0);
+              const cricket = Math.sin(2 * Math.PI * 4200 * t) * 0.025 * cricketEnv;
+              L[i] = lpL * 1.3 * gust + cricket;
+              R[i] = lpR * 1.3 * (0.5 + 0.5 * Math.cos(t * 0.42)) + cricket * 0.8;
+            }
+          }
+          return { L, R };
+        }
+
         async function processStereoFx(monoFloat, sampleRate, fx) {
           const pitchSemitones = Number(fx.pitch || 0);
           const speed = Number(fx.speed || 1.0);
           const brightDb = Number(fx.bright || 0);
-          const reverbMix = Math.max(0, Math.min(0.6, Number(fx.reverb || 0) / 100));
+          const space = SPACE_PRESETS[fx.space || 'pro_studio'] || SPACE_PRESETS.pro_studio;
+          const character = fx.character || 'none';
+          const ambience = fx.ambience || 'none';
+          const ambienceVol = Math.max(0, Math.min(0.55, Number(fx.ambienceVol ?? 20) / 100));
+          const manualReverb = Math.max(0, Math.min(0.6, Number(fx.reverb || 0) / 100));
+          const reverbMix = Math.min(0.65, Math.max(manualReverb, space.mix));
           const stereoWidth = Math.max(0, Math.min(1, Number(fx.stereo || 0) / 100));
 
           const pitchRatio = Math.pow(2, pitchSemitones / 12);
           const effectiveRate = Math.max(0.5, Math.min(2.2, speed * pitchRatio));
           const outSampleRate = 24000;
-          const tailSec = reverbMix > 0 ? 0.6 : 0.08;
+          const tailSec = reverbMix > 0 ? Math.min(1.6, space.decay * 0.7) : 0.08;
           const outLen = Math.max(1024, Math.ceil((monoFloat.length / sampleRate / effectiveRate + tailSec) * outSampleRate));
 
           if (typeof OfflineAudioContext === 'undefined') {
@@ -7471,34 +7712,50 @@
           src.buffer = srcBuf;
           src.playbackRate.value = effectiveRate;
 
-          // High-shelf brightness / warmth filter
+          // Low-shelf (Space + Character warmth)
+          const lowShelf = ctx.createBiquadFilter();
+          lowShelf.type = 'lowshelf';
+          lowShelf.frequency.value = 180;
+          lowShelf.gain.value = space.lowDb + (character === 'broadcast_mic' || character === 'cinematic_narrator' ? 3.5 : 0);
+
+          // High-shelf brightness / warmth
           const shelf = ctx.createBiquadFilter();
           shelf.type = 'highshelf';
           shelf.frequency.value = 2600;
-          shelf.gain.value = brightDb;
+          shelf.gain.value = brightDb + space.highDb + (character === 'broadcast_mic' ? 2.5 : 0);
 
-          // Gentle de-harshing lowpass for child pitch shift smoothness
+          // Bandpass / Lowpass for Character Effects
+          const hp = ctx.createBiquadFilter();
+          hp.type = 'highpass';
+          hp.frequency.value = (character === 'phone' || character === 'walkie_talkie') ? 380 : character === 'old_radio' ? 300 : character === 'megaphone' ? 500 : 40;
+
           const lp = ctx.createBiquadFilter();
           lp.type = 'lowpass';
-          lp.frequency.value = pitchSemitones >= 3 ? 7800 : 11000;
+          lp.frequency.value =
+            character === 'phone' ? 3200 :
+            character === 'walkie_talkie' ? 2600 :
+            character === 'old_radio' ? 3600 :
+            character === 'megaphone' ? 3800 :
+            character === 'inner_voice' ? 4200 :
+            (pitchSemitones >= 3 ? 7800 : 11000);
 
-          // Dry / Wet Reverb
           const dryGain = ctx.createGain();
-          dryGain.gain.value = 1 - reverbMix * 0.45;
+          dryGain.gain.value = 1 - reverbMix * 0.4;
           const wetGain = ctx.createGain();
-          wetGain.gain.value = reverbMix;
+          wetGain.gain.value = character === 'inner_voice' ? Math.max(0.45, reverbMix) : reverbMix;
 
           const conv = ctx.createConvolver();
-          conv.buffer = createImpulse(ctx, 0.55, 2.8);
+          conv.buffer = createImpulse(ctx, Math.max(0.35, space.decay), 2.4);
 
-          // Subtle Haas stereo widener on R channel
           const splitter = ctx.createChannelSplitter(2);
           const merger = ctx.createChannelMerger(2);
           const delayR = ctx.createDelay(0.05);
           delayR.delayTime.value = stereoWidth * 0.011;
 
-          src.connect(shelf);
-          shelf.connect(lp);
+          src.connect(lowShelf);
+          lowShelf.connect(shelf);
+          shelf.connect(hp);
+          hp.connect(lp);
           lp.connect(dryGain);
           dryGain.connect(splitter);
           splitter.connect(merger, 0, 0);
@@ -7506,7 +7763,7 @@
           delayR.connect(merger, 0, 1);
           merger.connect(ctx.destination);
 
-          if (reverbMix > 0) {
+          if (wetGain.gain.value > 0) {
             lp.connect(conv);
             conv.connect(wetGain);
             wetGain.connect(ctx.destination);
@@ -7517,7 +7774,16 @@
           const L = rendered.getChannelData(0);
           const R = rendered.getChannelData(1);
 
-          // Normalize peak to -1 dBFS
+          // Mix procedural stereo background ambience if selected
+          if (ambience !== 'none' && ambienceVol > 0) {
+            const bed = synthesizeAmbienceBed(ambience, L.length, outSampleRate);
+            const ambGain = ambienceVol * 0.38;
+            for (let i = 0; i < L.length; i++) {
+              L[i] += bed.L[i] * ambGain;
+              R[i] += bed.R[i] * ambGain;
+            }
+          }
+
           let peak = 0;
           for (let i = 0; i < L.length; i++) {
             const m = Math.max(Math.abs(L[i]), Math.abs(R[i]));
@@ -7530,53 +7796,91 @@
           return { wavBytes: encodeStereoWav(L, R, outSampleRate), sampleRate: outSampleRate };
         }
 
+        const ttsMemoryCache = new Map();
+        const modelCooldownUntil = new Map();
+
         async function callGeminiTts(text, voice, dialectId, toneId) {
           const apiKey = getApiKey();
           if (!apiKey) throw new Error('يرجى إدخال مفتاح GEMINI_API_KEY في تبويب الإعدادات أولاً.');
 
+          const cacheKey = `${text.trim()}|${voice.id}|${dialectId}|${toneId}`;
+          if (ttsMemoryCache.has(cacheKey)) {
+            return ttsMemoryCache.get(cacheKey);
+          }
+
           const pref = getPreferredModel();
-          const candidates = pref === 'auto' ? TTS_FALLBACK_MODELS : [pref, ...TTS_FALLBACK_MODELS.filter(m => m !== pref)];
-          const prompt = buildDirectorPrompt(text, voice, dialectId, toneId);
+          const allModels = pref === 'auto' ? TTS_FALLBACK_MODELS : [pref, ...TTS_FALLBACK_MODELS.filter(m => m !== pref)];
+          const now = Date.now();
+          const candidates = allModels.filter(m => (modelCooldownUntil.get(m) || 0) <= now);
+          const tryList = candidates.length ? candidates : allModels;
+          const plan = buildDirectorPrompt(text, voice, dialectId, toneId);
 
           let lastErr = null;
-          for (const model of candidates) {
+          let hitQuota = false;
+          for (const model of tryList) {
             const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
-            try {
-              const resp = await fetch(url, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                  contents: [{ parts: [{ text: prompt }] }],
-                  generationConfig: {
-                    responseModalities: ['AUDIO'],
-                    speechConfig: {
-                      voiceConfig: {
-                        prebuiltVoiceConfig: { voiceName: voice.voiceName }
-                      }
-                    }
-                  }
-                })
-              });
-              const data = await resp.json();
-              if (!resp.ok) {
-                const msg = data?.error?.message || `HTTP ${resp.status}`;
-                if (resp.status === 404 || /not found|not supported/i.test(msg)) {
-                  lastErr = new Error(`${model}: ${msg}`);
-                  continue;
+            const payloads = [
+              {
+                systemInstruction: { parts: [{ text: plan.systemStyle }] },
+                contents: [{ role: 'user', parts: [{ text: plan.spokenText }] }],
+                generationConfig: {
+                  responseModalities: ['AUDIO'],
+                  speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: voice.voiceName } } }
                 }
-                throw new Error(msg);
+              },
+              {
+                contents: [{ role: 'user', parts: [{ text: plan.spokenText }] }],
+                generationConfig: {
+                  responseModalities: ['AUDIO'],
+                  speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: voice.voiceName } } }
+                }
               }
-              const part = data?.candidates?.[0]?.content?.parts?.find(p => p.inlineData?.data);
-              if (!part) throw new Error('لم يُرجع النموذج بيانات صوتية.');
-              const mime = part.inlineData.mimeType || 'audio/L16;codec=pcm;rate=24000';
-              const rateMatch = mime.match(/rate=(\d+)/);
-              const sampleRate = rateMatch ? Number(rateMatch[1]) : 24000;
-              const rawBytes = base64ToUint8(part.inlineData.data);
-              const samples = pcm16BytesToFloat32(rawBytes);
-              return { samples, sampleRate, modelUsed: model, mime };
-            } catch (err) {
-              lastErr = err;
+            ];
+
+            for (let attempt = 0; attempt < payloads.length; attempt++) {
+              try {
+                const resp = await fetch(url, {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify(payloads[attempt])
+                });
+                const data = await resp.json();
+                if (!resp.ok) {
+                  const msg = data?.error?.message || `HTTP ${resp.status}`;
+                  if (attempt === 0 && resp.status === 400 && /systemInstruction|system_instruction|invalid/i.test(msg)) {
+                    continue;
+                  }
+                  if (resp.status === 429 || /quota|resource_exhausted|rate limit/i.test(msg)) {
+                    hitQuota = true;
+                    modelCooldownUntil.set(model, Date.now() + 65000);
+                    lastErr = new Error(`${model}: تم الوصول للحد المؤقت (Quota)`);
+                    break; // Automatically try next TTS model!
+                  }
+                  if (resp.status === 404 || /not found|not supported/i.test(msg)) {
+                    lastErr = new Error(`${model}: ${msg}`);
+                    break;
+                  }
+                  throw new Error(msg);
+                }
+                const part = data?.candidates?.[0]?.content?.parts?.find(p => p.inlineData?.data);
+                if (!part) throw new Error('لم يُرجع النموذج بيانات صوتية.');
+                const mime = part.inlineData.mimeType || 'audio/L16;codec=pcm;rate=24000';
+                const rateMatch = mime.match(/rate=(\d+)/);
+                const sampleRate = rateMatch ? Number(rateMatch[1]) : 24000;
+                const rawBytes = base64ToUint8(part.inlineData.data);
+                const samples = pcm16BytesToFloat32(rawBytes);
+                const res = { samples, sampleRate, modelUsed: model, mime };
+                ttsMemoryCache.set(cacheKey, res);
+                if (ttsMemoryCache.size > 15) ttsMemoryCache.delete(ttsMemoryCache.keys().next().value);
+                return res;
+              } catch (err) {
+                lastErr = err;
+                if (attempt === payloads.length - 1) break;
+              }
             }
+          }
+          if (hitQuota) {
+            throw new Error('وصلت للحد المجاني المؤقت (Quota) لنماذج Gemini TTS. انتظر دقيقة واحدة وحاول مجدداً، أو فعّل الفوترة في Google AI Studio لرفع الحد اليومي. (ملاحظة: تعديل المؤثرات والخلفيات على الصوت الحالي لا يستهلك أي كوتة).');
           }
           throw lastErr || new Error('تعذر توليد الصوت عبر نماذج Gemini TTS.');
         }
@@ -7600,7 +7904,11 @@
             speed: Number(document.getElementById('fx-speed')?.value || 1.0),
             bright: Number(document.getElementById('fx-bright')?.value || 0),
             reverb: Number(document.getElementById('fx-reverb')?.value || 0),
-            stereo: Number(document.getElementById('fx-stereo')?.value || 0)
+            stereo: Number(document.getElementById('fx-stereo')?.value || 0),
+            space: document.getElementById('fx-space')?.value || 'pro_studio',
+            character: document.getElementById('fx-character')?.value || 'none',
+            ambience: document.getElementById('fx-ambience')?.value || 'none',
+            ambienceVol: Number(document.getElementById('fx-ambience-vol')?.value ?? 20)
           };
         }
 
@@ -7620,6 +7928,7 @@
           setTxt('fx-bright-val', (fx.bright >= 0 ? '+' : '') + fx.bright.toFixed(1) + ' dB');
           setTxt('fx-reverb-val', fx.reverb + '%');
           setTxt('fx-stereo-val', fx.stereo + '%');
+          setTxt('fx-ambience-val', fx.ambienceVol + '%');
         }
 
         function renderVoices() {
@@ -7802,7 +8111,7 @@
           }));
 
           // FX sliders
-          ['fx-pitch', 'fx-speed', 'fx-bright', 'fx-reverb', 'fx-stereo'].forEach(id => {
+          ['fx-pitch', 'fx-speed', 'fx-bright', 'fx-reverb', 'fx-stereo', 'fx-ambience-vol'].forEach(id => {
             document.getElementById(id)?.addEventListener('input', updateFxLabels);
           });
           document.getElementById('studio-fx-reset-btn')?.addEventListener('click', () => {
@@ -7861,13 +8170,70 @@
             renderLibrary();
           });
 
+          // Render quick emotion tag chips & wire Auto-Tags Toggle Switch
+          const chipsWrap = document.getElementById('studio-tags-chips');
+          if (chipsWrap) {
+            chipsWrap.innerHTML = AUDIO_TAGS.map(t => `
+              <button type="button" data-insert-tag="${t.tag}" class="px-2 py-1 rounded-lg bg-white border border-[#E5E0D8] hover:border-[#D97706] hover:bg-amber-50 text-[11px] font-bold text-[#1E293B] transition">
+                ${t.ar} <span class="font-mono text-[10px] text-[#0F4C5C]" dir="ltr">${t.tag}</span>
+              </button>
+            `).join('');
+            chipsWrap.querySelectorAll('[data-insert-tag]').forEach(btn => btn.addEventListener('click', () => {
+              const ta = document.getElementById('studio-input-text');
+              if (!ta) return;
+              const tag = btn.dataset.insertTag + ' ';
+              const start = ta.selectionStart ?? ta.value.length;
+              const end = ta.selectionEnd ?? ta.value.length;
+              ta.value = ta.value.slice(0, start) + tag + ta.value.slice(end);
+              ta.focus();
+              ta.selectionStart = ta.selectionEnd = start + tag.length;
+            }));
+          }
+
+          async function runAutoTagEnhance() {
+            const ta = document.getElementById('studio-input-text');
+            const st = document.getElementById('studio-tags-status');
+            if (!ta || !ta.value.trim()) { showToast('اكتب نصاً أولاً لتوزيع التاغات'); return; }
+            const voice = VOICES.find(v => v.id === activeVoiceId) || VOICES[0];
+            if (st) st.textContent = 'جاري توزيع التاغات...';
+            const res = await autoEnhanceTagsSmart(ta.value, voice.isChild);
+            if (res.taggedText) {
+              ta.value = res.taggedText;
+              if (st) st.textContent = res.mode === 'gemini' ? '✓ تم التوزيع بالذكاء الاصطناعي' : '✓ تم التوزيع المحلي الفوري';
+            }
+          }
+
+          const autoTagsToggle = document.getElementById('studio-auto-tags-toggle');
+          const refreshTagsBtn = document.getElementById('studio-refresh-tags-btn');
+          autoTagsToggle?.addEventListener('change', async () => {
+            const ta = document.getElementById('studio-input-text');
+            const st = document.getElementById('studio-tags-status');
+            if (autoTagsToggle.checked) {
+              refreshTagsBtn?.classList.remove('hidden');
+              await runAutoTagEnhance();
+            } else {
+              refreshTagsBtn?.classList.add('hidden');
+              if (ta) ta.value = stripAudioTags(ta.value);
+              if (st) st.textContent = 'تمت إزالة التاغات';
+            }
+          });
+          refreshTagsBtn?.addEventListener('click', runAutoTagEnhance);
+          document.getElementById('studio-strip-tags-btn')?.addEventListener('click', () => {
+            const ta = document.getElementById('studio-input-text');
+            if (ta) ta.value = stripAudioTags(ta.value);
+            if (autoTagsToggle) autoTagsToggle.checked = false;
+            refreshTagsBtn?.classList.add('hidden');
+            const st = document.getElementById('studio-tags-status');
+            if (st) st.textContent = 'تم مسح التاغات';
+          });
+
           const initVoice = VOICES.find(v => v.id === activeVoiceId) || VOICES[0];
           applyVoiceDefaultsToSliders(initVoice);
           renderVoices();
           renderLibrary();
         }
 
-        return { VOICES, init, encodeStereoWav, buildDirectorPrompt };
+        return { VOICES, AUDIO_TAGS, stripAudioTags, autoEnhanceTagsLocal, init, encodeStereoWav, buildDirectorPrompt };
       })();
       NadamyVoiceStudio.init();
 

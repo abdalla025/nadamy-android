@@ -11,8 +11,8 @@ android {
         applicationId = "com.shakkilha.app"
         minSdk = 24
         targetSdk = 34
-        versionCode = 7
-        versionName = "5.0"
+        versionCode = 11
+        versionName = "5.2.1"
     }
 
     buildTypes {
